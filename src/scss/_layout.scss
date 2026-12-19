@@ -1,0 +1,390 @@
+@use 'mixins' as *;
+@use 'variables' as *;
+
+.container {
+  width: 100%;
+  max-width: 1288px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.logo {
+  @include logo-text;
+  @include flex-center(6px);
+
+  &--dark {
+    color: $text-primary;
+  }
+
+  &--light {
+    color: $text-inverse;
+  }
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  background-color: currentColor;
+}
+
+.nav-list {
+  @include flex-center(32px);
+  @include body-m-medium;
+}
+
+.nav-link {
+  &--dark {
+    color: $text-secondary;
+    transition: color 0.2s ease-in-out;
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+
+  &--light {
+    color: $text-inverse;
+  }
+
+  &.active {
+    padding-bottom: 0.25rem;
+
+    &--dark {
+      color: $text-primary;
+      border-bottom: 1px solid $text-primary;
+    }
+
+    &--light {
+      color: $text-inverse;
+      border-bottom: 1px solid transparent;
+    }
+  }
+}
+
+.btn {
+  @include body-m-semibold;
+  @include flex-center(8px);
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  transition: background-color 160ms;
+
+  &--primary {
+    background-color: $bg-dark;
+    color: $text-inverse;
+
+    &:hover {
+      background-color: $bg-dark-hover;
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    border: 1px solid $border-medium;
+    color: $text-primary;
+
+    &:hover {
+      background-color: $border-light;
+    }
+  }
+}
+
+.link {
+  @include body-m-medium;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid $text-primary;
+  max-width: fit-content;
+  color: $text-primary;
+}
+
+.section {
+  padding-top: 3rem;
+
+  &__header {
+    @include flex-between(16px);
+    margin-bottom: 2rem;
+  }
+
+  &__title {
+    @include heading-xl;
+  }
+}
+
+.badge {
+  @include caption-upper;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  max-width: fit-content;
+
+  &--sale {
+    background: $color-sale;
+    color: $text-inverse;
+  }
+}
+
+.loader {
+  width: 100%;
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
+
+  @include flex-center(10px);
+
+  &__spinner {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    border: 2px solid $border-light;
+    border-top-color: $bg-dark;
+    border-radius: 50%;
+    animation: loader-spin 0.7s linear infinite;
+  }
+
+  &__text {
+    @include body-m;
+    color: $text-secondary;
+  }
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.quantity {
+  display: flex;
+  border: 1px solid $border-medium;
+  border-radius: 8px;
+  background-color: $bg-card;
+  overflow: hidden;
+
+  &__btn {
+    padding: 0 0.875rem;
+    display: flex;
+    height: 100%;
+    place-items: center;
+    font-size: 1rem;
+    color: $text-primary;
+    transition: background-color 160ms;
+
+    &:hover {
+      background-color: $border-light;
+    }
+  }
+
+  &__value {
+    @include body-m-semibold;
+    @include flex-center();
+    padding: 0.75rem 0.5rem;
+    min-width: 2.25rem;
+  }
+}
+
+.nav {
+  margin-top: 1.5rem;
+  @include body-s;
+  color: $text-secondary;
+
+  &__container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__link {
+    color: inherit;
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+
+  &__current {
+    color: $text-primary;
+    font-weight: 600;
+  }
+}
+
+.select {
+  padding: 0.5625rem 0.875rem;
+  border: 1px solid $border-light;
+  border-radius: 8px;
+  background: $bg-page;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $text-primary;
+  // cursor: pointer;
+
+  transition:
+    border-color 160ms,
+    background-color 160ms;
+
+  &:hover {
+    border-color: $border-medium;
+    background: $bg-subtle;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $border-dark;
+  }
+}
+
+.option {
+  background: $bg-page;
+  color: $text-primary;
+  font-size: 0.875rem;
+  font-weight: 400;
+
+  &:checked {
+    background: $bg-card;
+    color: $text-primary;
+    font-weight: 600;
+  }
+}
+
+// ИИ код #f00
+.header__search {
+  position: relative;
+}
+
+.search-modal {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: 24rem;
+  max-width: 92vw;
+  background: $bg-page;
+  border: 1px solid $border-light;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(20, 23, 24, 0.12);
+  overflow: hidden;
+  z-index: 60;
+
+  &__head {
+    @include body-s;
+    padding: 0.625rem 1rem;
+    background: $bg-subtle;
+    border-bottom: 1px solid $border-light;
+    color: $text-secondary;
+  }
+
+  &__list {
+    @include flex-col(0px);
+    max-height: 20rem;
+    overflow-y: auto;
+  }
+
+  &__empty {
+    @include body-s;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: $text-secondary;
+  }
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid $border-light;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: $bg-subtle;
+  }
+
+  &__thumb {
+    width: 3rem;
+    height: 3.5rem;
+    border-radius: 4px;
+    background: $bg-card;
+    flex-shrink: 0;
+  }
+
+  &__info {
+    @include flex-col(2px);
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    @include body-m-semibold;
+    color: $text-primary;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__meta {
+    @include body-s;
+    color: $text-secondary;
+  }
+
+  &__price {
+    @include body-m-semibold;
+    color: $text-primary;
+    flex-shrink: 0;
+  }
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  @include flex-col(12px);
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  border-radius: 8px;
+
+  &__icon {
+    @include flex-center();
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background-color: $bg-card;
+    color: $text-secondary;
+    font-size: 1.5rem;
+  }
+
+  &__title {
+    @include heading-md;
+    color: $text-primary;
+  }
+
+  &__text {
+    @include body-m;
+    color: $text-secondary;
+    max-width: 360px;
+  }
+
+  &__btn {
+    margin-top: 8px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    background-color: $bg-dark;
+    color: $text-inverse;
+    @include body-m-semibold;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $bg-dark-hover;
+    }
+  }
+}

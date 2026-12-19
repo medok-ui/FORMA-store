@@ -1,0 +1,21 @@
+@use 'reset';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+@use 'layout';
+
+@use 'components/header';
+@use 'components/footer';
+@use 'components/product-card';
+
+@use 'pages/home';
+@use 'pages/catalog';
+@use 'pages/product';
+@use 'pages/cart';
+@use 'pages/wishlist';
+
+body {
+  @include body-m;
+  color: $text-primary;
+  background-color: $bg-page;
+}

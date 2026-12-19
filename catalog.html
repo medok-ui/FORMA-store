@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Timothy Akinin" />
+    <meta
+      name="description"
+      content="FORMA — интернет-магазин минималистичной техники, акустики и предметов для дома."
+    />
+    <link rel="stylesheet" href="./src/scss/main.scss" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>FORMA — Каталог товаров</title>
+    <script type="module" src="./src/js/Main.js"></script>
+  </head>
+  <body data-page="catalog">
+    <div class="promo-bar" data-top="promo-bar">
+      <span class="promo-bar__text"
+        >Скидка <span data-top="promo-discount"></span>% на первый заказ и бесплатная доставка от
+        <span data-top="promo-min-order"></span>
+      </span>
+      <a href="catalog.html" class="promo-bar__link">Перейти в каталог</a>
+    </div>
+
+    <header class="header" data-header="header">
+      <div class="container header__container">
+        <a class="header__logo logo logo--dark" href="index.html">
+          <span class="logo__text">FORMA</span>
+          <span class="dot dot--dark"></span>
+        </a>
+        <nav class="header__nav" data-header="nav"></nav>
+        <div class="header__actions">
+          <search class="header__search" data-search="search">
+            <img
+              class="header__search-icon"
+              src="./assets/icons/search.svg"
+              alt=""
+              width="15"
+              height="15"
+            />
+            <input
+              class="header__search-input"
+              type="search"
+              data-search="input"
+              aria-label="Поиск товаров"
+              placeholder="Поиск товаров..."
+            />
+
+            <button
+              type="button"
+              class="header__search-clear"
+              data-search="clear"
+              aria-label="Очистить"
+            >
+              ✕
+            </button>
+
+            <div class="search-modal" data-search="modal">
+              <div class="search-modal__head" data-search="status"></div>
+              <ul class="search-modal__list" data-search="list"></ul>
+              <div class="search-modal__empty" data-search="empty" hidden>Ничего не найдено</div>
+            </div>
+          </search>
+          <a href="wishlist.html" class="header__action header__action--wishlist">
+            <img src="./assets/icons/wishlist.svg" alt="Избранное" width="20" height="20" />
+            <span class="header__count" data-header="wishlist-count">0</span>
+          </a>
+
+          <a href="cart.html" class="header__action header__action--cart">
+            <img src="./assets/icons/cart.svg" alt="Корзина" width="20" height="20" />
+            <span class="header__count" data-header="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container main__container">
+        <aside class="aside filters" data-filter="filter-sidebar"></aside>
+        <section class="catalog" data-catalog="catalog-main">
+          <header class="catalog__header">
+            <div class="catalog__header-info">
+              <span class="catalog-header__count-products"
+                >Показано:
+                <strong class="catalog__header-count" data-catalog="count"
+                  >184 товаров</strong
+                ></span
+              >
+            </div>
+
+            <div class="catalog__header-controls" data-catalog="controls"></div>
+          </header>
+          <div class="catalog__content">
+            <ul class="catalog__products-list" data-catalog="list"></ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="footer__brand-logo logo" href="index.html">
+              <span class="footer__brand-logo logo">FORMA</span>
+              <span class="dot dot--light"></span>
+            </a>
+            <span class="footer__desc">Магазин предметного дизайна и техники</span>
+          </div>
+          <nav class="footer__nav" data-footer="nav"></nav>
+        </div>
+        <div class="footer__bottom">
+          <small class="footer__bottom-text"
+            >© 2026 FORMA Store. Дизайн-шаблон без JS и семантических тегов.</small
+          >
+          <small class="footer__bottom-text">DummyJSON API Ready · Pure HTML & CSS</small>
+        </div>
+      </div>
+    </footer>
+
+    <template class="product-card-tpl" data-template="product-card">
+      <li class="product-cards__item">
+        <article class="product-card">
+          <div class="product-card__header">
+            <a class="product-card__img-link" href="#!">
+              <img
+                loading="lazy"
+                class="product-card__img"
+                src="assets/images/product-placeholder.svg"
+                alt="as"
+                width="280"
+                height="350"
+              />
+            </a>
+            <div class="product-card__badge-stack">
+              <span class="badge badge--sale"></span>
+            </div>
+            <button
+              type="button"
+              class="product-card__wish"
+              data-product="wish"
+              aria-label="В избранное"
+            >
+              ♡
+            </button>
+            <button type="button" class="product-card__quick-add">В корзину</button>
+            <div class="product-card__qty" data-product="qty" hidden>
+              <button
+                type="button"
+                class="product-card__qty-btn"
+                data-product="qty-delete"
+                aria-label="Удалить"
+              >
+                <img
+                  class="product-card__qty-icon"
+                  src="./assets/icons/trash-icon.svg"
+                  alt=""
+                  width="16"
+                  height="16"
+                />
+              </button>
+              <button
+                type="button"
+                class="product-card__qty-btn"
+                data-product="qty-decrease"
+                aria-label="Уменьшить количество"
+                hidden
+              >
+                −
+              </button>
+              <span class="product-card__qty-value" data-product="qty-value"></span>
+              <button
+                type="button"
+                class="product-card__qty-btn"
+                data-product="qty-increase"
+                aria-label="Увеличить количество"
+              >
+                +
+              </button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__rating" aria-label="">
+              <ul class="rating__stars-list" data-product="rating-stars"></ul>
+              <span class="rating__stars-count"></span>
+            </div>
+            <a class="product-card__title" href="#!"></a>
+            <div class="product-card__prices">
+              <span class="product-card__price"></span>
+              <s class="product-card__old-price" data-product="old-price"></s>
+            </div>
+          </div>
+        </article>
+      </li>
+    </template>
+
+    <template data-template="search-item">
+      <li>
+        <a class="search-item" href="#!">
+          <img class="search-item__thumb" src="./assets/images/product-placeholder.svg" alt="" width="48" height="56" loading="lazy" />
+          <div class="search-item__info">
+            <span class="search-item__title"></span>
+            <span class="search-item__meta"></span>
+          </div>
+          <span class="search-item__price"></span>
+        </a>
+      </li>
+    </template>
+
+    <button type="button" class="scroll-top" data-scroll="scroll-top" aria-label="Наверх"></button>
+  </body>
+</html>

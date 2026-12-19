@@ -1,0 +1,101 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+@use '../layout';
+
+.wishlist {
+  &__header {
+    @include flex-between(16px);
+
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid $border-light;
+  }
+
+  &__header-info {
+    @include flex-col();
+  }
+
+  &__header-count {
+    @include body-m;
+
+    strong {
+      color: $text-primary;
+    }
+  }
+
+  &__header-actions {
+    @include flex-col(8px);
+  }
+
+  &__header-btn {
+    padding: 0.5rem 1rem;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.product-card--wishlist {
+  .product-card__header {
+    border-radius: 8px;
+  }
+
+  .product-card__wish {
+    opacity: 1;
+    transform: translateY(0);
+    color: $color-danger;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      transform: scale(1.06);
+    }
+  }
+
+  .product-card__body {
+    @include flex-col(6px);
+  }
+
+  .product-card__meta {
+    @include flex-between(8px);
+  }
+
+  .badge--stock {
+    @include caption-upper;
+    font-size: 0.6875rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    background-color: rgba($color-sale, 0.14);
+    color: #15803d;
+  }
+
+  .product-card__variant {
+    @include body-m;
+    color: $text-secondary;
+  }
+
+  .product-card__price {
+    margin-top: 0.125rem;
+    @include body-l-semibold;
+  }
+
+  .product-card__add {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background-color: $bg-dark;
+    color: $text-inverse;
+    @include body-m-semibold;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $bg-dark-hover;
+    }
+  }
+}

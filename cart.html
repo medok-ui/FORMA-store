@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Timothy Akinin" />
+    <meta
+      name="description"
+      content="FORMA — интернет-магазин минималистичной техники, акустики и предметов для дома."
+    />
+    <link rel="stylesheet" href="./src/scss/main.scss" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>FORMA — Корзина</title>
+    <script type="module" src="./src/js/Main.js"></script>
+  </head>
+  <body data-page="cart">
+    <div class="promo-bar" data-top="promo-bar">
+      <span class="promo-bar__text"
+        >Скидка <span data-top="promo-discount"></span>% на первый заказ и бесплатная доставка от
+        <span data-top="promo-min-order"></span>
+      </span>
+      <a href="catalog.html" class="promo-bar__link">Перейти в каталог</a>
+    </div>
+
+    <header class="header" data-header="header">
+      <div class="container header__container">
+        <a class="header__logo logo logo--dark" href="index.html">
+          <span class="logo__text">FORMA</span>
+          <span class="dot dot--dark"></span>
+        </a>
+        <nav class="header__nav" data-header="nav"></nav>
+        <div class="header__actions">
+          <search class="header__search" data-search="search">
+            <img
+              class="header__search-icon"
+              src="./assets/icons/search.svg"
+              alt=""
+              width="15"
+              height="15"
+            />
+            <input
+              class="header__search-input"
+              type="search"
+              data-search="input"
+              aria-label="Поиск товаров"
+              placeholder="Поиск товаров..."
+            />
+
+            <button
+              type="button"
+              class="header__search-clear"
+              data-search="clear"
+              aria-label="Очистить"
+            >
+              ✕
+            </button>
+
+            <div class="search-modal" data-search="modal">
+              <div class="search-modal__head" data-search="status"></div>
+              <ul class="search-modal__list" data-search="list"></ul>
+              <div class="search-modal__empty" data-search="empty" hidden>Ничего не найдено</div>
+            </div>
+          </search>
+
+          <a href="wishlist.html" class="header__action header__action--wishlist">
+            <img src="./assets/icons/wishlist.svg" alt="Избранное" width="20" height="20" />
+            <span class="header__count" data-header="wishlist-count">0</span>
+          </a>
+
+          <a href="cart.html" class="header__action header__action--cart">
+            <img src="./assets/icons/cart.svg" alt="Корзина" width="20" height="20" />
+            <span class="header__count" data-header="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <nav class="nav" data-nav="nav">
+        <div class="container nav__container">
+          <a class="nav__link" href="index.html">Главная</a>
+          /
+          <span class="nav__current" data-nav="current">Корзина</span>
+        </div>
+      </nav>
+
+      <section class="section cart" data-cart="cart-main">
+        <div class="container cart__container">
+          <header class="cart__header">
+            <h1 class="cart__title">Корзина</h1>
+
+            <ol class="cart-steps" data-cart="steps">
+              <li class="cart-steps__item active" data-step="1" aria-current="step">
+                <span class="cart-steps__num">1</span>
+                <span class="cart-steps__label">Корзина</span>
+              </li>
+              <li class="cart-steps__item" data-step="2">
+                <span class="cart-steps__num">2</span>
+                <span class="cart-steps__label">Доставка и оплата</span>
+              </li>
+              <li class="cart-steps__item" data-step="3">
+                <span class="cart-steps__num">3</span>
+                <span class="cart-steps__label">Заказ оформлен</span>
+              </li>
+            </ol>
+          </header>
+
+          <div class="cart__grid" data-cart="main" data-step-panel="1">
+            <div class="cart__main">
+              <table class="cart__table">
+                <thead>
+                  <tr class="cart__table-top">
+                    <th>Товар</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                  </tr>
+                </thead>
+                <tbody data-cart="list">
+                  <tr class="cart-item" data-id="1">
+                    <td>
+                      <div class="cart-item__product">
+                        <a class="cart-item__img-link" href="product.html">
+                          <img
+                            class="cart-item__img"
+                            src="./assets/images/product-placeholder.svg"
+                            alt="Наушники Studio ANC"
+                            width="80"
+                            height="96"
+                            loading="lazy"
+                          />
+                        </a>
+                        <div class="cart-item__info">
+                          <a class="cart-item__title" href="product.html">Наушники Studio ANC</a>
+                          <strong class="cart-item__meta">Цвет: Чёрный уголь · $199.00 / шт</strong>
+                          <button type="button" class="cart-item__remove" data-cart-item="remove">
+                            ✕ Удалить
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="cart-item__qty">
+                        <button
+                          type="button"
+                          class="cart-item__qty-btn"
+                          data-cart-item="decrease"
+                          aria-label="Уменьшить"
+                        >
+                          −
+                        </button>
+                        <strong class="cart-item__qty-value" data-cart-item="qty">1</strong>
+                        <button
+                          type="button"
+                          class="cart-item__qty-btn"
+                          data-cart-item="increase"
+                          aria-label="Увеличить"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </td>
+                    <td>
+                      <strong class="cart-item__total" data-cart-item="total">$199.00</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="cart__promo" data-promo="root">
+                <span class="cart__promo-title">Есть промокод?</span>
+                <span class="cart__promo-example">
+                  Попробуй <strong data-promo="code"></strong> для скидки
+                  <strong data-promo="discount"></strong>
+                </span>
+                <form class="cart__promo-form" data-promo="form">
+                  <input
+                    class="cart__promo-input"
+                    type="text"
+                    name="promo"
+                    data-promo="input"
+                    placeholder="Введите промокод"
+                  />
+                  <button type="submit" class="cart__promo-btn btn btn--primary" data-promo="btn">
+                    Применить
+                  </button>
+                </form>
+                <span class="cart__promo-message" data-promo="message"></span>
+              </div>
+            </div>
+            <div class="cart__summary">
+              <div class="order-summary">
+                <h2 class="order-summary__title">Итого по заказу</h2>
+
+                <ul class="order-summary__options"></ul>
+
+                <div>
+                  <div class="order-summary__row">
+                    <span class="order-summary__label">
+                      Товары (<span data-cart="count"></span>)
+                    </span>
+                    <strong class="order-summary__value" data-cart="subtotal"></strong>
+                  </div>
+
+                  <div class="order-summary__row">
+                    <span class="order-summary__label">
+                      Доставка (<span data-cart="delivery-name"></span>)
+                    </span>
+                    <strong class="order-summary__value" data-cart="delivery-price"></strong>
+                  </div>
+
+                  <div class="order-summary__row" data-cart="discount-row" hidden>
+                    <span class="order-summary__label">
+                      Скидка (<span data-cart="promo-code">FORMA15</span>)
+                    </span>
+                    <strong
+                      class="order-summary__value order-summary__value--discount"
+                      data-cart="discount"
+                    >
+                      −$0.00
+                    </strong>
+                  </div>
+                </div>
+
+                <div class="order-summary__row order-summary__row--total">
+                  <span class="order-summary__label order-summary__label--total">К оплате</span>
+                  <strong class="order-summary__value order-summary__value--total" data-cart="total"
+                    >$278.80</strong
+                  >
+                </div>
+                <button type="button" class="order-summary__btn btn btn--primary">
+                  Перейти к оформлению
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form class="checkout-form" data-checkout="form" data-step-panel="2" hidden>
+            <h2 class="checkout-form__title">Доставка и оплата</h2>
+
+            <div class="checkout-form__row">
+              <input
+                class="checkout-form__input"
+                type="text"
+                name="firstName"
+                placeholder="Имя"
+                required
+              />
+              <input
+                class="checkout-form__input"
+                type="tel"
+                name="phone"
+                placeholder="Телефон"
+                required
+              />
+            </div>
+
+            <input
+              class="checkout-form__input"
+              type="text"
+              name="address"
+              placeholder="Город, улица, дом и квартира"
+              required
+            />
+
+            <div class="checkout-form__payments">
+              <label class="checkout-form__option">
+                <span class="checkout-form__option-main">
+                  <input
+                    class="checkout-form__radio"
+                    type="radio"
+                    name="payment"
+                    value="card"
+                    checked
+                  />
+                  <span class="checkout-form__option-label">Картой онлайн</span>
+                </span>
+                <span class="checkout-form__option-meta">Без комиссии</span>
+              </label>
+
+              <label class="checkout-form__option">
+                <span class="checkout-form__option-main">
+                  <input class="checkout-form__radio" type="radio" name="payment" value="cash" />
+                  <span class="checkout-form__option-label">При получении</span>
+                </span>
+                <span class="checkout-form__option-meta">Картой / наличными</span>
+              </label>
+            </div>
+
+            <div class="checkout-form__actions">
+              <button class="checkout-form__btn checkout-form__btn--back" type="button">
+                ← Назад
+              </button>
+              <button type="button" class="checkout-form__btn checkout-form__btn--next">
+                Подтвердить заказ
+              </button>
+            </div>
+          </form>
+
+          <div class="order-success" data-step-panel="3" hidden>
+            <span class="order-success__icon" aria-hidden="true">✓</span>
+            <h2 class="order-success__title">
+              Заказ <span data-order="number">#FM-2048</span> оформлен
+            </h2>
+            <p class="order-success__text">Подтверждение и трек-номер отправлены на вашу почту.</p>
+            <a href="catalog.html" class="order-success__btn btn btn--primary">
+              Вернуться в каталог
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="footer__brand-logo logo" href="index.html">
+              <span class="footer__brand-logo logo">FORMA</span>
+              <span class="dot dot--light"></span>
+            </a>
+            <span class="footer__desc">Магазин предметного дизайна и техники</span>
+          </div>
+          <nav class="footer__nav" data-footer="nav"></nav>
+        </div>
+        <div class="footer__bottom">
+          <small class="footer__bottom-text"
+            >© 2026 FORMA Store. Дизайн-шаблон без JS и семантических тегов.</small
+          >
+          <small class="footer__bottom-text">DummyJSON API Ready · Pure HTML & CSS</small>
+        </div>
+      </div>
+    </footer>
+
+    <template data-template="cart-item">
+      <tr class="cart-item">
+        <td>
+          <div class="cart-item__product">
+            <a class="cart-item__img-link" href="#!">
+              <img
+                class="cart-item__img"
+                src="./assets/images/product-placeholder.svg"
+                alt=""
+                width="80"
+                height="80"
+                loading="lazy"
+              />
+            </a>
+            <div class="cart-item__info">
+              <a class="cart-item__title" href="#!"></a>
+              <span class="cart-item__meta" data-cart-item="meta"></span>
+              <button type="button" class="cart-item__remove" data-cart-item="remove">
+                ✕ Удалить
+              </button>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="cart-item__qty">
+            <button
+              type="button"
+              class="cart-item__qty-btn"
+              data-cart-item="decrease"
+              aria-label="Уменьшить"
+            >
+              −
+            </button>
+            <span class="cart-item__qty-value" data-cart-item="qty">1</span>
+            <button
+              type="button"
+              class="cart-item__qty-btn"
+              data-cart-item="increase"
+              aria-label="Увеличить"
+            >
+              +
+            </button>
+          </div>
+        </td>
+        <td>
+          <span class="cart-item__total" data-cart-item="total"></span>
+        </td>
+      </tr>
+    </template>
+
+    <template data-template="search-item">
+      <li>
+        <a class="search-item" href="#!">
+          <img
+            class="search-item__thumb"
+            src="./assets/images/product-placeholder.svg"
+            alt=""
+            width="48"
+            height="56"
+            loading="lazy"
+          />
+          <div class="search-item__info">
+            <span class="search-item__title"></span>
+            <span class="search-item__meta"></span>
+          </div>
+          <span class="search-item__price"></span>
+        </a>
+      </li>
+    </template>
+
+    <button type="button" class="scroll-top" data-scroll="scroll-top" aria-label="Наверх"></button>
+  </body>
+</html>

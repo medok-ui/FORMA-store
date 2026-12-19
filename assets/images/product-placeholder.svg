@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="350" viewBox="0 0 280 350" fill="none">
+  <rect width="280" height="350" fill="#f3f5f7" />
+  <g stroke="#9aa0a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="118" y="140" width="44" height="44" rx="7" />
+    <circle cx="131" cy="153" r="3.5" />
+    <path d="M162 171l-11-11a2.5 2.5 0 0 0-3.5 0L124 184" />
+  </g>
+  <text
+    x="140"
+    y="208"
+    text-anchor="middle"
+    fill="#9aa0a6"
+    font-family="Inter, system-ui, -apple-system, sans-serif"
+    font-size="12"
+    font-weight="500"
+  >
+    Нет фото
+  </text>
+</svg>

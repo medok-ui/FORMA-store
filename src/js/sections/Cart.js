@@ -1,0 +1,288 @@
+import { DELIVERY_OPTIONS, STORAGE_CONFIG } from '../config';
+import { getCartProducts, removeCartProduct } from '../helpers/cartStorage';
+import { renderEmpty } from '../helpers/renderEmpty';
+
+export class Cart {
+  #container;
+  #cartTpl;
+  #cartProducts;
+  #selectDeliveryOption;
+  #activePromoCode;
+
+  constructor(container, cartTpl, cartProducts) {
+    this.#container = container;
+    this.#cartTpl = cartTpl;
+    this.#cartProducts = cartProducts;
+  }
+
+  init() {
+    this.#renderDeliveryOptions();
+
+    const containerRadioOptions = document.querySelector('.order-summary__options');
+    const defaultChecked = document.querySelector('input[name="delivery"]:checked');
+    this.#selectDeliveryOption = defaultChecked
+      ? DELIVERY_OPTIONS.find((option) => option.id === defaultChecked.value)
+      : null;
+
+    containerRadioOptions.addEventListener('change', (e) => {
+      const option = e.target.closest('.order-summary__item');
+      if (!option) return;
+
+      const radio = option.querySelector('input[name="delivery"]');
+      if (!radio) return;
+
+      radio.checked = true;
+      this.#selectDeliveryOption = DELIVERY_OPTIONS.find((option) => option.id === radio.value);
+      this.#renderOrderSummary();
+    });
+
+    this.#renderOrderSummary();
+    this.#renderCartProducts();
+
+    this.#container.addEventListener('click', (e) => {
+      if (!e.target.closest('.cart-item__remove')) return;
+      const productId = e.target.closest('[data-id]').dataset.id;
+      this.#cartProducts = this.#cartProducts.filter((c) => c.id !== Number(productId));
+
+      removeCartProduct(productId);
+      this.#renderOrderSummary();
+
+      if (this.#cartProducts.length === 0) {
+        renderEmpty({
+          container: document.querySelector('[data-cart="cart-main"]'),
+          icon: '☹',
+          title: 'В корзине пока пусто',
+          text: 'Добавьте товары из каталога, чтобы оформить заказ.',
+          tag: 'div',
+        });
+        return;
+      }
+      this.#renderCartProducts();
+    });
+
+    this.#promoAction();
+    this.#initSteps();
+  }
+
+  #renderCartProducts() {
+    const cards = this.#cartProducts.map((cartProduct) => {
+      const clone = this.#cartTpl.content.cloneNode(true);
+
+      const rowEl = clone.querySelector('.cart-item');
+      const imgLinkEl = clone.querySelector('.cart-item__img-link');
+      const imgEl = clone.querySelector('.cart-item__img');
+      const titleEl = clone.querySelector('.cart-item__title');
+      const metaEl = clone.querySelector('[data-cart-item="meta"]');
+      const qtyEl = clone.querySelector('[data-cart-item="qty"]');
+      const totalEl = clone.querySelector('[data-cart-item="total"]');
+
+      imgLinkEl.href = `product.html?id=${cartProduct.id}`;
+      rowEl.dataset.id = cartProduct.id;
+
+      imgEl.src = cartProduct?.images[0];
+      imgEl.alt = cartProduct.title;
+
+      metaEl.textContent = `Цвет: ${cartProduct.selectedColor.name} · ${STORAGE_CONFIG.currency}${cartProduct.price.toFixed(2)} / шт`;
+      titleEl.textContent = cartProduct.title;
+      qtyEl.textContent = cartProduct.quantity;
+      totalEl.textContent = `${STORAGE_CONFIG.currency}${(cartProduct.price * cartProduct.quantity).toFixed(2)}`;
+
+      return clone;
+    });
+
+    this.#container.addEventListener('click', (e) => {
+      const qtyBox = e.target.closest('.cart-item__qty');
+      const cartBox = e.target.closest('.cart-item');
+      if (!qtyBox) return;
+
+      const cartId = e.target.closest('[data-id]').dataset.id;
+      const saveCarts = getCartProducts();
+      const cart = saveCarts.find((c) => c.id === Number(cartId));
+
+      let currentQuantity = cart.quantity;
+
+      const decreaseBtn = e.target.closest('[data-cart-item="decrease"]');
+      const qty = qtyBox.querySelector('.cart-item__qty-value');
+      const totalEl = cartBox.querySelector('.cart-item__total');
+      const increaseBtn = e.target.closest('[data-cart-item="increase"]');
+
+      if (decreaseBtn) {
+        currentQuantity > 1 ? (currentQuantity -= 1) : currentQuantity;
+        qty.textContent = String(currentQuantity);
+
+        cart.quantity = currentQuantity;
+        totalEl.textContent = `${STORAGE_CONFIG.currency}${(cart.price * cart.quantity).toFixed(2)}`;
+
+        localStorage.setItem('cartList', JSON.stringify(saveCarts));
+        this.#renderOrderSummary();
+      }
+      if (increaseBtn) {
+        if (currentQuantity >= cart.stock) return;
+        currentQuantity >= 1 ? (currentQuantity += 1) : currentQuantity;
+        qty.textContent = String(currentQuantity);
+
+        cart.quantity = currentQuantity;
+        totalEl.textContent = `${STORAGE_CONFIG.currency}${(cart.price * cart.quantity).toFixed(2)}`;
+
+        localStorage.setItem('cartList', JSON.stringify(saveCarts));
+        this.#renderOrderSummary();
+      }
+    });
+
+    this.#container.replaceChildren(...cards);
+  }
+
+  #renderDeliveryOptions() {
+    const container = document.querySelector('.order-summary__options');
+
+    const fragment = document.createDocumentFragment();
+    DELIVERY_OPTIONS.forEach((option) => {
+      const item = document.createElement('li');
+      item.className = 'order-summary__item';
+
+      const optionEl = document.createElement('label');
+      optionEl.className = 'order-summary__option';
+
+      const inputWrap = document.createElement('span');
+      inputWrap.className = 'order-summary__input';
+
+      const radio = document.createElement('input');
+      radio.className = 'order-summary__radio';
+      radio.type = 'radio';
+      radio.name = 'delivery';
+      radio.checked = option.id === 'standard' ? true : false;
+      radio.value = option.id;
+
+      console.log(option);
+
+      const title = document.createElement('span');
+      title.className = 'order-summary__label';
+      title.textContent = option.label;
+
+      const price = document.createElement('strong');
+      price.className = 'order-summary__price';
+      price.textContent = `${STORAGE_CONFIG.currency}${option.price.toFixed(2)}`;
+
+      item.append(optionEl);
+      optionEl.append(inputWrap, price);
+      inputWrap.append(radio, title);
+
+      fragment.appendChild(item);
+    });
+    container.replaceChildren(fragment);
+  }
+
+  #renderOrderSummary() {
+    const carts = getCartProducts();
+
+    const totalCount = carts.reduce((sum, cart) => sum + cart.quantity, 0);
+    const subtotal = carts.reduce((sum, cart) => sum + cart.price * cart.quantity, 0);
+
+    const containerRadioOptions = document.querySelector('.order-summary__options');
+
+    containerRadioOptions.addEventListener('click', (e) => {});
+
+    const countEl = document.querySelector('[data-cart="count"]');
+    const subtotalEl = document.querySelector('[data-cart="subtotal"]');
+
+    const discountRowEl = document.querySelector('[data-cart="discount-row"]');
+    const promoCodeEl = document.querySelector('[data-cart="promo-code"]');
+    const discountEl = document.querySelector('[data-cart="discount"]');
+
+    const deliveryNameEl = document.querySelector('[data-cart="delivery-name"]');
+    const deliveryPriceEl = document.querySelector('[data-cart="delivery-price"]');
+
+    const totalEl = document.querySelector('[data-cart="total"]');
+
+    countEl.textContent = totalCount;
+    subtotalEl.textContent = `${STORAGE_CONFIG.currency}${subtotal.toFixed(2)}`;
+    console.log(this.#selectDeliveryOption);
+
+    deliveryNameEl.textContent = this.#selectDeliveryOption.label;
+    deliveryPriceEl.textContent = `${STORAGE_CONFIG.currency}${this.#selectDeliveryOption.price}`;
+
+    console.log(this.#selectDeliveryOption.price);
+    console.log(subtotal);
+
+    const total = this.#selectDeliveryOption.price + subtotal;
+    totalEl.textContent = `${STORAGE_CONFIG.currency}${total.toFixed(2)}`;
+
+    if (this.#activePromoCode) {
+      discountRowEl.removeAttribute('hidden');
+
+      const discountPercent = this.#activePromoCode?.discount ?? 0;
+      const discountAmount = total * (discountPercent / 100);
+
+      promoCodeEl.textContent = this.#activePromoCode?.promo;
+      discountEl.textContent = `-${STORAGE_CONFIG.currency}${discountAmount.toFixed(2)}`;
+
+      totalEl.textContent = `${STORAGE_CONFIG.currency}${(total - discountAmount).toFixed(2)}`;
+    }
+  }
+
+  #promoAction() {
+    const promoRoot = document.querySelector('[data-promo="root"]');
+
+    const promoCodeExample = promoRoot.querySelector('[data-promo="code"]');
+    const promoDiscountExample = promoRoot.querySelector('[data-promo="discount"]');
+    const promoForm = promoRoot.querySelector('[data-promo="form"]');
+    const promoInput = promoRoot.querySelector('[data-promo="input"]');
+    const promoBtn = promoRoot.querySelector('[data-promo="btn"]');
+    const promoMessage = promoRoot.querySelector('[data-promo="message"]');
+
+    const promo = STORAGE_CONFIG.promo.code;
+    const discount = STORAGE_CONFIG.promo.firstOrderDiscountPercent;
+
+    promoCodeExample.textContent = promo;
+    promoDiscountExample.textContent = `${discount}%`;
+
+    promoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (promoInput.readOnly) return;
+
+      const inputValue = promoInput.value.trim().toLowerCase();
+
+      if (inputValue === promo.toLowerCase()) {
+        promoMessage.className = 'cart__promo-message cart__promo-message--success';
+        promoMessage.textContent = `✓ Промокод ${promo} применён (−${discount}%)`;
+        promoInput.readOnly = true;
+
+        this.#activePromoCode = { promo, discount: Number(discount) };
+        this.#renderOrderSummary();
+        return;
+      }
+      promoMessage.className = 'cart__promo-message cart__promo-message--error';
+      promoMessage.textContent = 'Промокод не найден';
+    });
+  }
+
+  #initSteps() {
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.checkout-form__btn--back')) {
+        this.#goToStep(1);
+      }
+
+      if (e.target.closest('.order-summary__btn')) {
+        e.preventDefault();
+        this.#goToStep(2);
+      }
+
+      if (e.target.closest('.checkout-form__btn--next')) {
+        this.#goToStep(3);
+        e.preventDefault();
+
+        removeCartProduct();
+      }
+    });
+  }
+
+  #goToStep(step) {
+    document.querySelectorAll('[data-step]').forEach((el) => {
+      el.classList.toggle('active', Number(el.dataset.step) === step);
+    });
+
+    document.querySelectorAll('[data-step-panel]').forEach((panel) => {
+      panel.hidden = Number(panel.dataset.stepPanel) !== step;
+    });
+  }
+}

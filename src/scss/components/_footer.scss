@@ -1,0 +1,109 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+@use '../layout';
+
+.footer {
+  margin-top: 4rem;
+  background-color: $bg-dark;
+  color: $text-inverse;
+  padding: 4rem 0 2rem;
+
+  &__top {
+    @include flex-between(24px);
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  &__brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__brand-logo {
+    color: $text-inverse;
+  }
+
+  &__brand-logo-dot {
+    color: $text-inverse !important;
+  }
+
+  &__desc {
+    @include body-m;
+    color: #9ca3af;
+  }
+
+  &__list {
+    @include body-m;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    color: #e2e8f0;
+  }
+
+  &__link {
+    color: inherit;
+    transition: color 0.2s ease-in-out;
+    &:hover {
+      color: $text-inverse;
+    }
+    &.active {
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid $text-inverse;
+      color: $text-inverse;
+    }
+  }
+
+  &__bottom {
+    padding-top: 24px;
+    @include flex-between(16px);
+    @include body-s;
+    color: #9ca3af;
+  }
+}
+
+.scroll-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 50;
+
+  border: 2px solid $border-light;
+
+  @include flex-center();
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: $bg-dark;
+  box-shadow: 0 8px 24px rgba(20, 23, 24, 0.16);
+
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease;
+
+  &::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    margin-top: 3px;
+    border-top: 2px solid $text-inverse;
+    border-left: 2px solid $text-inverse;
+    transform: rotate(45deg);
+  }
+
+  &:hover {
+    background-color: $bg-dark-hover;
+  }
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}

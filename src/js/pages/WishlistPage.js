@@ -1,0 +1,56 @@
+import { renderEmpty } from '../helpers/renderEmpty';
+import { clearWishProducts, getWishProducts } from '../helpers/wishlistStorage';
+import { WishList } from '../sections/WishList';
+
+export class WishlistPage {
+  #wishProducts = getWishProducts() ?? [];
+
+  init() {
+    if (this.#wishProducts.length === 0) {
+      this.#renderEmpty();
+      return;
+    }
+    this.#initWishCards();
+    this.#updateCount();
+    this.#bindActions();
+  }
+
+  #initWishCards() {
+    if (!this.#wishProducts) return;
+
+    const container = document.querySelector('[data-wishlist="list"]');
+    const tplCard = document.querySelector('[data-template="wishlist-card"]');
+    const wishList = new WishList(this.#wishProducts, container, tplCard);
+    wishList.init();
+  }
+
+  #renderEmpty() {
+    renderEmpty({
+      container: document.querySelector('[data-wishlist="wishlist-main"]'),
+      icon: '♡',
+      title: 'В избранном пока пусто',
+      text: 'Сохраняйте понравившиеся товары, чтобы вернуться к ним позже.',
+      tag: 'li',
+    });
+  }
+
+  #updateCount() {
+    const count = document.querySelector('[data-wishlist="count"]');
+    const currentCount = getWishProducts().length;
+    count.textContent = currentCount;
+  }
+
+  #bindActions() {
+    const clearListBtn = document.querySelector('[data-wishlist="clear"]');
+    const addToCartBtn = document.querySelector('[data-wishlist="add-all"]');
+
+    clearListBtn.addEventListener('click', () => {
+      clearWishProducts();
+      this.#renderEmpty();
+    });
+
+    addToCartBtn.addEventListener('click', () => {
+      console.log('click');
+    });
+  }
+}

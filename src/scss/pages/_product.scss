@@ -1,0 +1,353 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+@use '../layout';
+
+.product-details {
+  &__content {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  &__image-wrapper {
+    display: grid;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    overflow: hidden;
+  }
+
+  &__thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  &__thumbnail-btn {
+    background: $bg-card;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    opacity: 0.7;
+
+    transition:
+      opacity 160ms,
+      border-color 160ms;
+
+    &:hover {
+      opacity: 1;
+      border-color: $text-primary;
+    }
+
+    &.active {
+      opacity: 1;
+      border-color: $text-primary;
+    }
+  }
+
+  &__info {
+    @include flex-col(20px);
+  }
+
+  &__rating-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    @include body-s;
+
+    // color: $text-secondary;
+  }
+
+  &__rating {
+    @include flex-center(4px);
+  }
+
+  &__rating-text {
+    @include body-s;
+    color: $text-secondary;
+  }
+
+  &__title {
+    @include heading-xl;
+  }
+
+  &__desc {
+    @include body-m;
+    color: $text-secondary;
+  }
+
+  &__price-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid $border-light;
+  }
+
+  &__price {
+    @include heading-lg;
+    text-decoration: none;
+  }
+
+  &__old-price {
+    @include body-l;
+    color: $text-secondary;
+    text-decoration: line-through;
+  }
+
+  &__colors {
+    @include flex-col(10px);
+  }
+
+  &__colors-label {
+    @include body-s;
+    color: $text-secondary;
+  }
+
+  &__color {
+    text-decoration: none;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__colors-list {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__colors-btn {
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 50%;
+    background-color: $swatch-black;
+    border: 2px solid $bg-page;
+    box-shadow: 0 0 0 1px $border-medium;
+
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      outline-offset 160ms ease;
+
+    &:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 1px $text-primary;
+    }
+
+    &.active {
+      box-shadow: none;
+      outline: 1.5px solid $text-primary;
+      outline-offset: 2px;
+      transform: scale(1.08);
+    }
+  }
+
+  &__actions {
+    @include flex-col(0.75rem);
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid $border-light;
+  }
+
+  &__row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  &__quantity {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid $border-medium;
+    border-radius: 8px;
+    background: $bg-card;
+    overflow: hidden;
+  }
+
+  &__wish-btn {
+    color: $text-primary;
+
+    flex: 1;
+
+    &.active {
+      background-color: $color-danger;
+      color: $text-inverse;
+    }
+  }
+
+  &__cart-btn {
+    background: $bg-dark;
+    color: $text-inverse;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    @include body-s;
+  }
+
+  &__table-body {
+    @include flex-col(8px);
+  }
+
+  &__table-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    color: $text-secondary;
+  }
+
+  &__table-th {
+    text-align: left;
+    font-weight: normal;
+    color: $text-secondary;
+  }
+
+  &__table-td {
+    color: $text-primary;
+
+    &--green {
+      color: $color-sale;
+    }
+  }
+
+  &__specs-item {
+    border-bottom: 1px solid $border-light;
+
+    &.open {
+      .product-details__specs-desc {
+        max-height: 20rem;
+        opacity: 1;
+        padding-bottom: 1rem;
+      }
+    }
+  }
+
+  &__specs-title {
+    padding: 1rem 0;
+  }
+
+  &__specs-toggle {
+    width: 100%;
+    @include flex-between();
+    @include body-m-semibold;
+
+    .open {
+      .product-details__specs-desc {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__specs-desc {
+    @include body-m;
+    padding-bottom: 1rem;
+
+    color: $text-secondary;
+
+    max-height: 0;
+    opacity: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+
+    transition:
+      max-height 0.25s ease,
+      opacity 0.2s ease,
+      padding-bottom 0.25s ease;
+  }
+}
+
+.reviews {
+  padding-top: 2rem;
+
+  &__summary {
+    width: 100%;
+    // @include flex-between(16px);
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  &__title {
+    @include heading-lg;
+  }
+
+  &__subtitle {
+    margin-top: 0.25rem;
+    @include body-m;
+    color: $text-secondary;
+  }
+
+  &__btn {
+    width: 9.375rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+
+  &__list {
+    @include flex-col(20px);
+  }
+
+  &__card {
+    @include flex-col(8px);
+
+    border-bottom: 1px solid $border-light;
+    padding-bottom: 1.25rem;
+  }
+
+  &__card-header {
+    @include flex-between();
+  }
+
+  &__author {
+    @include body-m-semibold;
+  }
+
+  &__date {
+    @include body-s;
+    color: $text-muted;
+  }
+
+  &__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+
+    color: $color-star;
+  }
+
+  &__text {
+    @include body-m;
+    color: $text-secondary;
+  }
+}
+
+.recommendations {
+  &__header {
+    @include flex-between(16px);
+    margin-bottom: 2rem;
+  }
+
+  &__title {
+    @include heading-lg;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}

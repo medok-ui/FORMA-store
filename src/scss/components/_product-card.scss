@@ -1,0 +1,200 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+@use '../layout';
+
+.product-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  @include flex-col(12px);
+
+  &:hover {
+    .product-card__img {
+      transform: scale(1.04);
+    }
+
+    .product-card__wish,
+    .product-card__quick-add {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &:focus-within {
+    .product-card__wish,
+    .product-card__quick-add {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &__header {
+    display: grid;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: $bg-card;
+    isolation: isolate;
+  }
+
+  &__img-link {
+    grid-area: 1 / 1;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  &__badge-stack {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: start;
+    margin: 12px;
+    z-index: 2;
+    @include flex-col(6px);
+  }
+
+  &__wish {
+    grid-area: 1 / 1;
+    align-self: start;
+    opacity: 0;
+    justify-self: end;
+    margin: 0.75rem;
+    z-index: 2;
+
+    transform: translateY(-4px);
+
+    transition:
+      opacity 160ms,
+      transform 160ms;
+
+    @include flex-center();
+    overflow: hidden;
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: 50%;
+
+    background: $bg-page;
+    color: $text-primary;
+    box-shadow: 0 2px 6px rgba(20, 23, 24, 0.05);
+
+    &.active {
+      opacity: 1;
+      transform: translateY(0);
+      color: $color-danger;
+    }
+  }
+
+  &__quick-add {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: stretch;
+    margin: 12px;
+    z-index: 2;
+
+    opacity: 0;
+    transition:
+      opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 160ms;
+    transform: translateY(10px);
+
+    color: $text-inverse;
+    padding: 0.6875rem 1rem;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(20, 23, 24, 0.08);
+    background-color: $bg-dark;
+  }
+
+  &__qty {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: stretch;
+    margin: 0.75rem;
+    z-index: 2;
+
+    @include flex-between(8px);
+    padding: 0.25rem;
+    border-radius: 8px;
+    background-color: $bg-dark;
+    color: $text-inverse;
+    box-shadow: 0 8px 24px rgba(20, 23, 24, 0.08);
+  }
+
+  &__qty-btn {
+    @include flex-center();
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 6px;
+    color: $text-inverse;
+    font-size: 1rem;
+    transition: background-color 160ms;
+
+    &:hover {
+      background-color: $bg-dark-hover;
+    }
+  }
+
+  &__qty-icon {
+    // ИИ #f00
+    filter: brightness(0) invert(1);
+  }
+
+  &__qty-value {
+    @include body-m-semibold;
+    min-width: 1.5rem;
+    text-align: center;
+  }
+
+  &__body {
+    @include flex-col(4px);
+  }
+
+  &__rating {
+    @include body-s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  &__title {
+    color: $text-primary;
+    @include body-l-semibold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    transition: color 0.2s;
+
+    &:hover {
+      color: $color-link;
+    }
+  }
+
+  &__prices {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  &__price {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: $text-primary;
+  }
+
+  &__old-price {
+    font-size: 0.8125rem;
+    color: $text-muted;
+    text-decoration: line-through;
+  }
+}
