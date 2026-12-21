@@ -3,11 +3,17 @@ import { NAV_ITEMS, STORAGE_CONFIG } from './src/js/config.js';
 import { Header } from './src/js/components/Header.js';
 import { Footer } from './src/js/components/Footer.js';
 import { Search } from './src/js/components/Search.js';
+import { syncCardsState } from './src/js/helpers/syncCardsState.js';
 
 class Main {
   #header;
 
   async init() {
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      syncCardsState();
+    });
+
     this.#initHeader();
     this.#initSearch();
     this.#initFooter();
@@ -64,4 +70,4 @@ class Main {
 
 const main = new Main();
 main.init();
-initBarba((namespace) => main.initPage(namespace));
+// initBarba((namespace) => main.initPage(namespace));
