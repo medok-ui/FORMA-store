@@ -2,6 +2,7 @@ import { renderNavListFn } from '../helpers/renderNavList.js';
 import { STORAGE_CONFIG } from '../config.js';
 import { getWishProducts } from '../helpers/wishlistStorage.js';
 import { getCartProducts } from '../helpers/cartStorage.js';
+import { updateHeaderCounts } from '../helpers/updateHeaderCounts.js';
 
 export class Header {
   #headerEl;
@@ -15,7 +16,7 @@ export class Header {
 
   #countWish;
   #countCart;
-  
+
   constructor(options) {
     this.#scrollMark = options.scrollMark;
 
@@ -28,9 +29,6 @@ export class Header {
     this.#navItems = options.navItems;
 
     this.#btnScroll = options.btnScroll;
-
-    this.#countWish = options.countWish;
-    this.#countCart = options.countCart;
   }
 
   init() {
@@ -38,7 +36,11 @@ export class Header {
     this.#renderNavLinks();
     this.#scrollHeader();
     this.#scrollTop();
-    this.#initCountHeader();
+    updateHeaderCounts();
+  }
+  
+  updateNav() {
+    this.#renderNavLinks();
   }
 
   #renderOfferInfo() {
@@ -78,10 +80,5 @@ export class Header {
         behavior: 'smooth',
       });
     });
-  }
-
-  #initCountHeader() {
-    this.#countWish.textContent = getWishProducts().length;
-    this.#countCart.textContent = getCartProducts().length;
   }
 }

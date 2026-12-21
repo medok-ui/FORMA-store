@@ -17,9 +17,9 @@
     />
 
     <title>FORMA — Предметы для дома, звука и работы</title>
-    <script type="module" src="./src/js/Main.js"></script>
+    <script type="module" src="./Main.js"></script>
   </head>
-  <body data-page="home">
+  <body data-page="home" data-barba="wrapper">
     <div class="promo-bar" data-top="promo-bar">
       <span class="promo-bar__text"
         >Скидка <span data-top="promo-discount"></span>% на первый заказ и бесплатная доставка от
@@ -79,7 +79,8 @@
         </div>
       </div>
     </header>
-    <main class="main">
+
+    <main class="main" data-barba="container" data-barba-namespace="home">
       <section class="hero-frame">
         <div class="container hero-frame__container">
           <div class="hero-frame__image">
@@ -182,30 +183,7 @@
           </div>
         </div>
       </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer__container">
-        <div class="footer__top">
-          <div class="footer__brand">
-            <a class="footer__brand-logo logo" href="index.html">
-              <span class="footer__brand-logo logo">FORMA</span>
-              <span class="dot dot--light"></span>
-            </a>
-            <span class="footer__desc">Магазин предметного дизайна и техники</span>
-          </div>
-          <nav class="footer__nav" data-footer="nav"></nav>
-        </div>
-        <div class="footer__bottom">
-          <small class="footer__bottom-text"
-            >© 2026 FORMA Store. Дизайн-шаблон без JS и семантических тегов.</small
-          >
-          <small class="footer__bottom-text">DummyJSON API Ready · Pure HTML & CSS</small>
-        </div>
-      </div>
-    </footer>
-
-    <template data-template="search-item">
+          <template data-template="search-item">
       <li>
         <a class="search-item" href="#!">
           <img class="search-item__thumb" src="./assets/images/product-placeholder.svg" alt="" width="48" height="56" loading="lazy" />
@@ -284,6 +262,28 @@
     </article>
   </li>
     </template>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="footer__brand-logo logo" href="index.html">
+              <span class="footer__brand-logo logo">FORMA</span>
+              <span class="dot dot--light"></span>
+            </a>
+            <span class="footer__desc">Магазин предметного дизайна и техники</span>
+          </div>
+          <nav class="footer__nav" data-footer="nav"></nav>
+        </div>
+        <div class="footer__bottom">
+          <small class="footer__bottom-text"
+            >© 2026 FORMA Store. Дизайн-шаблон без JS и семантических тегов.</small
+          >
+          <small class="footer__bottom-text">DummyJSON API Ready · Pure HTML & CSS</small>
+        </div>
+      </div>
+    </footer>
 
     <button type="button" class="scroll-top" data-scroll="scroll-top" aria-label="Наверх"></button>
   </body>

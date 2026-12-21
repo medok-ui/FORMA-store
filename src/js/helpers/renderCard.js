@@ -1,6 +1,7 @@
 import { STORAGE_CONFIG } from '../config.js';
 import { addToCard, getCartProducts, removeCartProduct } from './cartStorage.js';
 import { renderStarsFn } from './renderStars.js';
+import { updateHeaderCounts } from './updateHeaderCounts.js';
 import { getWishProducts, toggleWishProduct } from './wishlistStorage.js';
 
 export function renderCardFn(products, tplCard, container) {
@@ -85,6 +86,7 @@ export function renderCardFn(products, tplCard, container) {
     const isAdded = toggleWishProduct(product);
     wishBtn.classList.toggle('active', isAdded);
     wishBtn.textContent = isAdded ? '♥' : '♡';
+    updateHeaderCounts();
   });
 
   container.addEventListener('click', (e) => {
@@ -102,6 +104,7 @@ export function renderCardFn(products, tplCard, container) {
     const productId = e.target.closest('[data-id]').dataset.id;
     const product = products.find((p) => p.id === Number(productId));
     addToCard(product);
+    updateHeaderCounts();
 
     btn.hidden = true;
     qty.hidden = false;
@@ -119,6 +122,7 @@ export function renderCardFn(products, tplCard, container) {
     const productId = Number(card.dataset.id);
 
     removeCartProduct(productId);
+    updateHeaderCounts();
 
     btnAdd.hidden = false;
     qty.hidden = true;

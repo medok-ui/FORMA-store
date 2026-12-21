@@ -8,6 +8,7 @@ import {
 } from '../helpers/cartStorage.js';
 
 import { renderStarsFn } from '../helpers/renderStars.js';
+import { updateHeaderCounts } from '../helpers/updateHeaderCounts.js';
 import { getWishProducts, toggleWishProduct } from '../helpers/wishlistStorage.js';
 
 export class DetailProduct {
@@ -135,6 +136,8 @@ export class DetailProduct {
 
     wishBtn.addEventListener('click', () => {
       const isAdded = toggleWishProduct(this.#detail);
+      updateHeaderCounts();
+
       wishBtn.classList.toggle('active', isAdded);
       wishBtn.textContent = isAdded ? '♥' : '♡';
 
@@ -212,6 +215,7 @@ export class DetailProduct {
           quantity: currentQuantity,
         };
         addToCard(cartProduct);
+        updateHeaderCounts();
       }
 
       cartBtn.hidden = true;
@@ -220,6 +224,8 @@ export class DetailProduct {
 
     qtyDelete.addEventListener('click', () => {
       removeCartProduct(this.#detail.id);
+      updateHeaderCounts();
+
       qtyMinus.hidden = false;
       qtyDelete.hidden = true;
       qty.hidden = true;

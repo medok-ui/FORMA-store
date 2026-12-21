@@ -17,9 +17,9 @@
     />
 
     <title>FORMA — Корзина</title>
-    <script type="module" src="./src/js/Main.js"></script>
+    <script type="module" src="./Main.js"></script>
   </head>
-  <body data-page="cart">
+  <body data-page="cart" data-barba="wrapper">
     <div class="promo-bar" data-top="promo-bar">
       <span class="promo-bar__text"
         >Скидка <span data-top="promo-discount"></span>% на первый заказ и бесплатная доставка от
@@ -81,7 +81,7 @@
       </div>
     </header>
 
-    <main class="main">
+    <main class="main" data-barba="container" data-barba-namespace="cart">
       <nav class="nav" data-nav="nav">
         <div class="container nav__container">
           <a class="nav__link" href="index.html">Главная</a>
@@ -314,6 +314,76 @@
           </div>
         </div>
       </section>
+
+      <template data-template="cart-item">
+        <tr class="cart-item">
+          <td>
+            <div class="cart-item__product">
+              <a class="cart-item__img-link" href="#!">
+                <img
+                  class="cart-item__img"
+                  src="./assets/images/product-placeholder.svg"
+                  alt=""
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                />
+              </a>
+              <div class="cart-item__info">
+                <a class="cart-item__title" href="#!"></a>
+                <span class="cart-item__meta" data-cart-item="meta"></span>
+                <button type="button" class="cart-item__remove" data-cart-item="remove">
+                  ✕ Удалить
+                </button>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="cart-item__qty">
+              <button
+                type="button"
+                class="cart-item__qty-btn"
+                data-cart-item="decrease"
+                aria-label="Уменьшить"
+              >
+                −
+              </button>
+              <span class="cart-item__qty-value" data-cart-item="qty">1</span>
+              <button
+                type="button"
+                class="cart-item__qty-btn"
+                data-cart-item="increase"
+                aria-label="Увеличить"
+              >
+                +
+              </button>
+            </div>
+          </td>
+          <td>
+            <span class="cart-item__total" data-cart-item="total"></span>
+          </td>
+        </tr>
+      </template>
+
+      <template data-template="search-item">
+        <li>
+          <a class="search-item" href="#!">
+            <img
+              class="search-item__thumb"
+              src="./assets/images/product-placeholder.svg"
+              alt=""
+              width="48"
+              height="56"
+              loading="lazy"
+            />
+            <div class="search-item__info">
+              <span class="search-item__title"></span>
+              <span class="search-item__meta"></span>
+            </div>
+            <span class="search-item__price"></span>
+          </a>
+        </li>
+      </template>
     </main>
 
     <footer class="footer">
@@ -336,76 +406,6 @@
         </div>
       </div>
     </footer>
-
-    <template data-template="cart-item">
-      <tr class="cart-item">
-        <td>
-          <div class="cart-item__product">
-            <a class="cart-item__img-link" href="#!">
-              <img
-                class="cart-item__img"
-                src="./assets/images/product-placeholder.svg"
-                alt=""
-                width="80"
-                height="80"
-                loading="lazy"
-              />
-            </a>
-            <div class="cart-item__info">
-              <a class="cart-item__title" href="#!"></a>
-              <span class="cart-item__meta" data-cart-item="meta"></span>
-              <button type="button" class="cart-item__remove" data-cart-item="remove">
-                ✕ Удалить
-              </button>
-            </div>
-          </div>
-        </td>
-        <td>
-          <div class="cart-item__qty">
-            <button
-              type="button"
-              class="cart-item__qty-btn"
-              data-cart-item="decrease"
-              aria-label="Уменьшить"
-            >
-              −
-            </button>
-            <span class="cart-item__qty-value" data-cart-item="qty">1</span>
-            <button
-              type="button"
-              class="cart-item__qty-btn"
-              data-cart-item="increase"
-              aria-label="Увеличить"
-            >
-              +
-            </button>
-          </div>
-        </td>
-        <td>
-          <span class="cart-item__total" data-cart-item="total"></span>
-        </td>
-      </tr>
-    </template>
-
-    <template data-template="search-item">
-      <li>
-        <a class="search-item" href="#!">
-          <img
-            class="search-item__thumb"
-            src="./assets/images/product-placeholder.svg"
-            alt=""
-            width="48"
-            height="56"
-            loading="lazy"
-          />
-          <div class="search-item__info">
-            <span class="search-item__title"></span>
-            <span class="search-item__meta"></span>
-          </div>
-          <span class="search-item__price"></span>
-        </a>
-      </li>
-    </template>
 
     <button type="button" class="scroll-top" data-scroll="scroll-top" aria-label="Наверх"></button>
   </body>

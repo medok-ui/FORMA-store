@@ -1,17 +1,19 @@
-import { NAV_ITEMS, STORAGE_CONFIG } from './config.js';
+import { NAV_ITEMS, STORAGE_CONFIG } from './src/js/config.js';
 
-import { Header } from './components/Header.js';
-import { Footer } from './components/Footer.js';
-import { getWishProducts } from './helpers/wishlistStorage.js';
-import { Search } from './components/Search.js';
+import { Header } from './src/js/components/Header.js';
+import { Footer } from './src/js/components/Footer.js';
+import { Search } from './src/js/components/Search.js';
 
 class Main {
+  #header;
+
   async init() {
     this.#initHeader();
     this.#initSearch();
     this.#initFooter();
-    await this.#initPage();
-    // this.#initCountHeader();
+
+    const container = document.querySelector('[data-barba="container"]');
+    await this.initPage(container?.dataset.barbaNamespace);
   }
 
   #initHeader() {
@@ -24,11 +26,10 @@ class Main {
       promoMinOrderEl: document.querySelector("[data-top='promo-min-order']"),
       scrollMark: document.querySelector("[data-top='promo-bar']"),
       btnScroll: document.querySelector("[data-scroll='scroll-top']"),
-      countWish: document.querySelector('[data-header="wishlist-count"]'),
-      countCart: document.querySelector('[data-header="cart-count"]'),
     });
 
     header.init();
+    this.#header = header;
   }
 
   #initSearch() {
@@ -44,22 +45,23 @@ class Main {
     footer.init();
   }
 
-  async #initPage() {
-    const page = document.body.dataset.page;
-    console.log(page);
-
+  async initPage(page) {
     // так подсказал ИИ. идею я понял и логику as well
     const pages = {
-      home: () => import('./pages/HomePage.js').then((m) => new m.HomePage().init()),
-      catalog: () => import('./pages/CatalogPage.js').then((m) => new m.CatalogPage().init()),
-      product: () => import('./pages/ProductPage.js').then((m) => new m.ProductPage().init()),
-      wishlist: () => import('./pages/WishlistPage.js').then((m) => new m.WishlistPage().init()),
-      cart: () => import('./pages/CartPage.js').then((m) => new m.CartPage().init()),
+      home: () => import('./src/js/pages/HomePage.js').then((m) => new m.HomePage().init()),
+      catalog: () =>
+        import('./src/js/pages/CatalogPage.js').then((m) => new m.CatalogPage().init()),
+      product: () =>
+        import('./src/js/pages/ProductPage.js').then((m) => new m.ProductPage().init()),
+      wishlist: () =>
+        import('./src/js/pages/WishlistPage.js').then((m) => new m.WishlistPage().init()),
+      cart: () => import('./src/js/pages/CartPage.js').then((m) => new m.CartPage().init()),
     };
-
+    this.#header.updateNav();
     await pages[page]?.();
   }
 }
 
 const main = new Main();
 main.init();
+initBarba((namespace) => main.initPage(namespace));

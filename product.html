@@ -17,9 +17,9 @@
     />
 
     <title>FORMA — Предметы для дома, звука и работы</title>
-    <script type="module" src="./src/js/Main.js"></script>
+    <script type="module" src="./Main.js"></script>
   </head>
-  <body data-page="product">
+  <body data-page="product" data-barba="wrapper">
     <div class="promo-bar" data-top="promo-bar">
       <span class="promo-bar__text"
         >Скидка <span data-top="promo-discount"></span>% на первый заказ и бесплатная доставка от
@@ -79,7 +79,7 @@
       </div>
     </header>
 
-    <main class="main">
+    <main class="main" data-barba="container" data-barba-namespace="product">
       <nav class="nav" data-nav="nav">
         <div class="container nav__container">
           <a class="nav__link" href="index.html">Главная</a>
@@ -240,98 +240,118 @@
           <ul class="recommendations__list" data-products="recommendation"></ul>
         </div>
       </section>
-    </main>
 
-    <template class="reviews-tpl" data-template="review-card">
-      <li class="reviews__item">
-        <article class="reviews__card">
-          <header class="reviews__card-header">
-            <h3 class="reviews__author" data-review="author"></h3>
-            <time class="reviews__date" datetime="" data-review="date"></time>
-          </header>
+      <template class="reviews-tpl" data-template="review-card">
+        <li class="reviews__item">
+          <article class="reviews__card">
+            <header class="reviews__card-header">
+              <h3 class="reviews__author" data-review="author"></h3>
+              <time class="reviews__date" datetime="" data-review="date"></time>
+            </header>
 
-          <ul class="reviews__rating" aria-label="Рейтинг отзыва" data-review="rating"></ul>
+            <ul class="reviews__rating" aria-label="Рейтинг отзыва" data-review="rating"></ul>
 
-          <blockquote class="reviews__text" data-review="text"></blockquote>
-        </article>
-      </li>
-    </template>
+            <blockquote class="reviews__text" data-review="text"></blockquote>
+          </article>
+        </li>
+      </template>
 
-    <template class="product-card-tpl" data-template="product-card">
-      <li class="product-cards__item">
-        <article class="product-card">
-          <div class="product-card__header">
-            <a class="product-card__img-link" href="#!">
-              <img
-                loading="lazy"
-                class="product-card__img"
-                src="assets/images/product-placeholder.svg"
-                alt="as"
-                width="280"
-                height="350"
-              />
-            </a>
-            <div class="product-card__badge-stack">
-              <span class="badge badge--sale"></span>
-            </div>
-            <button
-              type="button"
-              class="product-card__wish"
-              data-product="wish"
-              aria-label="В избранное"
-            >
-              ♡
-            </button>
-            <button type="button" class="product-card__quick-add">В корзину</button>
-            <div class="product-card__qty" data-product="qty" hidden>
-              <button
-                type="button"
-                class="product-card__qty-btn"
-                data-product="qty-delete"
-                aria-label="Удалить"
-              >
+      <template class="product-card-tpl" data-template="product-card">
+        <li class="product-cards__item">
+          <article class="product-card">
+            <div class="product-card__header">
+              <a class="product-card__img-link" href="#!">
                 <img
-                  class="product-card__qty-icon"
-                  src="./assets/icons/trash-icon.svg"
-                  alt=""
-                  width="16"
-                  height="16"
+                  loading="lazy"
+                  class="product-card__img"
+                  src="assets/images/product-placeholder.svg"
+                  alt="as"
+                  width="280"
+                  height="350"
                 />
-              </button>
+              </a>
+              <div class="product-card__badge-stack">
+                <span class="badge badge--sale"></span>
+              </div>
               <button
                 type="button"
-                class="product-card__qty-btn"
-                data-product="qty-decrease"
-                aria-label="Уменьшить количество"
-                hidden
+                class="product-card__wish"
+                data-product="wish"
+                aria-label="В избранное"
               >
-                −
+                ♡
               </button>
-              <span class="product-card__qty-value" data-product="qty-value"></span>
-              <button
-                type="button"
-                class="product-card__qty-btn"
-                data-product="qty-increase"
-                aria-label="Увеличить количество"
-              >
-                +
-              </button>
+              <button type="button" class="product-card__quick-add">В корзину</button>
+              <div class="product-card__qty" data-product="qty" hidden>
+                <button
+                  type="button"
+                  class="product-card__qty-btn"
+                  data-product="qty-delete"
+                  aria-label="Удалить"
+                >
+                  <img
+                    class="product-card__qty-icon"
+                    src="./assets/icons/trash-icon.svg"
+                    alt=""
+                    width="16"
+                    height="16"
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="product-card__qty-btn"
+                  data-product="qty-decrease"
+                  aria-label="Уменьшить количество"
+                  hidden
+                >
+                  −
+                </button>
+                <span class="product-card__qty-value" data-product="qty-value"></span>
+                <button
+                  type="button"
+                  class="product-card__qty-btn"
+                  data-product="qty-increase"
+                  aria-label="Увеличить количество"
+                >
+                  +
+                </button>
+              </div>
             </div>
-          </div>
-          <div class="product-card__body">
-            <div class="product-card__rating" aria-label="">
-              <ul class="rating__stars-list" data-product="rating-stars"></ul>
-              <span class="rating__stars-count"></span>
+            <div class="product-card__body">
+              <div class="product-card__rating" aria-label="">
+                <ul class="rating__stars-list" data-product="rating-stars"></ul>
+                <span class="rating__stars-count"></span>
+              </div>
+              <a class="product-card__title" href="#!"></a>
+              <div class="product-card__prices">
+                <span class="product-card__price"></span>
+                <s class="product-card__old-price" data-product="old-price"></s>
+              </div>
             </div>
-            <a class="product-card__title" href="#!"></a>
-            <div class="product-card__prices">
-              <span class="product-card__price"></span>
-              <s class="product-card__old-price" data-product="old-price"></s>
+          </article>
+        </li>
+      </template>
+
+      <template data-template="search-item">
+        <li>
+          <a class="search-item" href="#!">
+            <img
+              class="search-item__thumb"
+              src="./assets/images/product-placeholder.svg"
+              alt=""
+              width="48"
+              height="56"
+              loading="lazy"
+            />
+            <div class="search-item__info">
+              <span class="search-item__title"></span>
+              <span class="search-item__meta"></span>
             </div>
-          </div>
-        </article>
-      </li>
-    </template>
+            <span class="search-item__price"></span>
+          </a>
+        </li>
+      </template>
+    </main>
 
     <footer class="footer">
       <div class="container footer__container">
@@ -353,25 +373,6 @@
         </div>
       </div>
     </footer>
-    <template data-template="search-item">
-      <li>
-        <a class="search-item" href="#!">
-          <img
-            class="search-item__thumb"
-            src="./assets/images/product-placeholder.svg"
-            alt=""
-            width="48"
-            height="56"
-            loading="lazy"
-          />
-          <div class="search-item__info">
-            <span class="search-item__title"></span>
-            <span class="search-item__meta"></span>
-          </div>
-          <span class="search-item__price"></span>
-        </a>
-      </li>
-    </template>
 
     <button type="button" class="scroll-top" data-scroll="scroll-top" aria-label="Наверх"></button>
   </body>

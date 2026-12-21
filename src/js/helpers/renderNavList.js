@@ -7,9 +7,10 @@ export function renderNavListFn(container, NAV_ITEMS, theme) {
   ul.className = 'nav-list';
 
   NAV_ITEMS.forEach(({ path, name }) => {
+    path.split(['?']) === currentPage;
+
     const li = document.createElement('li');
     li.className = 'nav-item';
-
     const a = document.createElement('a');
     a.className = `${path === currentPage ? `nav-link nav-link--${theme} active  active--${theme}` : `nav-link nav-link--${theme}`}`;
     a.href = path;
