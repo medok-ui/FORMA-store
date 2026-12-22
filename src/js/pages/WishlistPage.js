@@ -1,4 +1,5 @@
 import { renderEmpty } from '../helpers/renderEmpty';
+import { confirmModal } from '../helpers/renderModal';
 import { clearWishProducts, getWishProducts } from '../helpers/wishlistStorage';
 import { WishList } from '../sections/WishList';
 
@@ -44,7 +45,12 @@ export class WishlistPage {
     const clearListBtn = document.querySelector('[data-wishlist="clear"]');
     const addToCartBtn = document.querySelector('[data-wishlist="add-all"]');
 
-    clearListBtn.addEventListener('click', () => {
+    clearListBtn.addEventListener('click', async () => {
+      const ok = await confirmModal(
+        'Вы точно хотите очистить список избранного?',
+        'Очистить список?',
+      );
+      if (!ok) return;
       clearWishProducts();
       this.#renderEmpty();
     });

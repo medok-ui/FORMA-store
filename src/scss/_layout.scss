@@ -388,3 +388,75 @@
     }
   }
 }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  @include flex-center();
+  padding: 1rem;
+  background-color: rgba(38, 43, 44, 0.199);
+  backdrop-filter: blur(2px);
+  animation: modal-fade 160ms ease;
+
+  &__box {
+    position: relative;
+    width: 100%;
+    max-width: 24rem;
+    padding: 1.75rem 1.5rem 1.5rem;
+    border-radius: 12px;
+    background-color: $bg-page;
+    box-shadow: 0 20px 48px rgba(20, 23, 24, 0.18);
+    @include flex-col(12px);
+    text-align: center;
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    @include flex-center();
+    color: $text-secondary;
+    font-size: 0.875rem;
+    transition:
+      background-color 160ms,
+      color 160ms;
+
+    &:hover {
+      background-color: $bg-card;
+      color: $text-primary;
+    }
+  }
+
+  &__title {
+    @include heading-md;
+    color: $text-primary;
+  }
+
+  &__text {
+    @include body-m;
+    color: $text-secondary;
+  }
+
+  &__btn {
+    margin-top: 0.5rem;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 0.5rem;
+  }
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

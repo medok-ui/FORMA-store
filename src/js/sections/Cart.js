@@ -1,6 +1,7 @@
 import { DELIVERY_OPTIONS, STORAGE_CONFIG } from '../config';
 import { getCartProducts, removeCartProduct } from '../helpers/cartStorage';
 import { renderEmpty } from '../helpers/renderEmpty';
+import { confirmModal } from '../helpers/renderModal';
 
 export class Cart {
   #container;
@@ -39,8 +40,12 @@ export class Cart {
     this.#renderOrderSummary();
     this.#renderCartProducts();
 
-    this.#container.addEventListener('click', (e) => {
+    this.#container.addEventListener('click', async (e) => {
       if (!e.target.closest('.cart-item__remove')) return;
+
+      const ok = await confirmModal('Вы точно хотите удалить выбранный товар?', 'Удалить товар  ');
+      if (!ok) return;
+
       const productId = e.target.closest('[data-id]').dataset.id;
       this.#cartProducts = this.#cartProducts.filter((c) => c.id !== Number(productId));
 

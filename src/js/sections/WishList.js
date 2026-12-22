@@ -4,6 +4,7 @@ import { addToCard, getCartProducts, removeCartProduct } from '../helpers/cartSt
 import { getWishProducts, removeWishProduct, toggleWishProduct } from '../helpers/wishlistStorage';
 import { updateHeaderCounts } from '../helpers/updateHeaderCounts';
 import { renderEmpty } from '../helpers/renderEmpty';
+import { confirmModal } from '../helpers/renderModal';
 
 export class WishList {
   #wishProducts;
@@ -135,10 +136,13 @@ export class WishList {
       btnMinus.hidden = true;
     });
 
-    this.#container.addEventListener('click', (e) => {
+    this.#container.addEventListener('click', async (e) => {
       const btnDelete = e.target.closest('[data-product="qty-delete"]');
       const qty = e.target.closest('[data-product="qty"]');
       if (!btnDelete || !qty) return;
+
+      const ok = await confirmModal('Вы точно хотите удалить товар из корзины?', 'Удалить товар?');
+      if (!ok) return;
 
       const WishProduct = e.target.closest('[data-id]');
       const WishProductId = WishProduct.dataset.id;

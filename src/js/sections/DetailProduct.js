@@ -6,6 +6,7 @@ import {
   removeCartProduct,
   toggleCartProduct,
 } from '../helpers/cartStorage.js';
+import { confirmModal } from '../helpers/renderModal.js';
 
 import { renderStarsFn } from '../helpers/renderStars.js';
 import { updateHeaderCounts } from '../helpers/updateHeaderCounts.js';
@@ -222,7 +223,9 @@ export class DetailProduct {
       qty.hidden = false;
     });
 
-    qtyDelete.addEventListener('click', () => {
+    qtyDelete.addEventListener('click', async () => {
+      const ok = await confirmModal ('Вы точно хотите удалить товар из корзины?', 'Удалить товар?');
+      if (!ok) return;
       removeCartProduct(this.#detail.id);
       updateHeaderCounts();
 

@@ -1,5 +1,6 @@
 import { STORAGE_CONFIG } from '../config.js';
 import { addToCard, getCartProducts, removeCartProduct } from './cartStorage.js';
+import { alertModal, confirmModal, modal } from './renderModal.js';
 import { renderStarsFn } from './renderStars.js';
 import { updateHeaderCounts } from './updateHeaderCounts.js';
 import { getWishProducts, toggleWishProduct } from './wishlistStorage.js';
@@ -112,10 +113,15 @@ export function renderCardFn(products, tplCard, container) {
     btnMinus.hidden = true;
   });
 
-  container.addEventListener('click', (e) => {
+  container.addEventListener('click', async (e) => {
     const btnDelete = e.target.closest('[data-product="qty-delete"]');
     const qty = e.target.closest('[data-product="qty"]');
     if (!btnDelete || !qty) return;
+
+    const ok = await confirmModal('Вы точно хотите удалить товар из корзины?', 'Удалить товар?');
+    console.log(ok);
+
+    if (!ok) return;
 
     const card = e.target.closest('[data-id]');
     const btnAdd = card.querySelector('.product-card__quick-add');
