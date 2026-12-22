@@ -41,7 +41,7 @@ export function removeCartProduct(productId) {
 }
 
 export function clearCartProducts() {
-  localStorage.clear('cartList');
+  localStorage.removeItem('cartList');
 }
 export function getCartProducts() {
   return JSON.parse(localStorage.getItem('cartList')) ?? [];

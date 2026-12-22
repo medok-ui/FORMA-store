@@ -33,7 +33,7 @@ export function removeWishProduct(productId) {
 }
 
 export function clearWishProducts() {
-  localStorage.clear('wishlist');
+  localStorage.removeItem('wishlist');
 }
 export function getWishProducts() {
   return JSON.parse(localStorage.getItem('wishlist')) ?? [];
