@@ -21,8 +21,6 @@ export class Subscription {
   }
 
   #renderBenefits() {
-    console.log(this.#subConfig);
-
     const fragment = document.createDocumentFragment();
     this.#subConfig.benefits.forEach((benefit) => {
       console.log(benefit);
@@ -37,6 +35,7 @@ export class Subscription {
 
   #initForm() {
     this.#subscriptionForm.addEventListener('submit', (e) => {
+      console.log(this.#subConfig);
       e.preventDefault();
 
       if (!this.#subscriptionInput.value.trim()) {
@@ -58,9 +57,10 @@ export class Subscription {
 
       this.#subscriptionInput.value = '';
       window.localStorage.setItem('isSubscribed', 'true');
+      console.log(this.#subConfig);
 
       alertModal(
-        `Скидка −${this.#subConfig.discountPercent}% на первый заказ активирована и применится автоматически в корзине.`,
+        `Скидка −${this.#subConfig.subscribeDiscountPercent}% на первый заказ активирована и применится автоматически в корзине.`,
         'Вы подписаны!',
         'Отлично',
       );
