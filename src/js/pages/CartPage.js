@@ -21,7 +21,10 @@ export class CartPage {
   #initCartProducts() {
     const container = document.querySelector('[data-cart="list"]');
     const cartTpl = document.querySelector('[data-template="cart-item"]');
-    const cart = new Cart(container, cartTpl, this.#cartProducts);
+    const isSubscribed = window.localStorage.getItem('isSubscribed') === 'true';
+    console.log(isSubscribed);
+
+    const cart = new Cart({ container, cartTpl, cartProducts: this.#cartProducts, isSubscribed });
     cart.init();
   }
 }

@@ -31,14 +31,14 @@ function createBaseModal(message, title) {
 export function alertModal(message, title = 'Уведомление', btnText = 'Понятно') {
   const { actions, closeBtn } = createBaseModal(message, title);
   const modal = document.querySelector('.modal');
-  closeBtn.addEventListener('click', modal.remove());
+  closeBtn.addEventListener('click', () => modal.remove());
 
   const okBtn = document.createElement('button');
   okBtn.type = 'button';
   okBtn.className = 'btn btn--primary';
   okBtn.textContent = btnText;
 
-  okBtn.addEventListener('click', modal.remove());
+  okBtn.addEventListener('click', () => modal.remove());
 
   actions.append(okBtn);
 }
@@ -51,7 +51,6 @@ export function confirmModal(
 ) {
   return new Promise((res) => {
     const { actions, closeBtn } = createBaseModal(message, title);
-    const modal = document.querySelector('.modal');
 
     const cancelBtn = document.createElement('button');
     cancelBtn.type = 'button';
@@ -67,7 +66,7 @@ export function confirmModal(
 
     actions.append(cancelBtn, confirmBtn);
 
-    closeBtn.addEventListener('click', () => modal.remove());
+    closeBtn.addEventListener('click', () => res(false));
   }).then((e) => {
     const modal = document.querySelector('.modal');
     modal.remove();

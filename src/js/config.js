@@ -9,6 +9,19 @@ export const STORAGE_CONFIG = {
   },
 };
 
+export const SUBSCRIBE_CONFIG = {
+  subscribeDiscountPercent: 5,
+
+  // i'm so smart ;) well a little
+  get benefits() {
+    return [
+      `${this.subscribeDiscountPercent}% на первый заказ`,
+      'Ранний доступ к дропам',
+      'Отписка в 1 клик',
+    ];
+  },
+};
+
 export const NAV_ITEMS = [
   { path: 'index.html', name: 'Главная' },
   { path: 'catalog.html', name: 'Каталог' },

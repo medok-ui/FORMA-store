@@ -1,4 +1,4 @@
-import { DELIVERY_OPTIONS, STORAGE_CONFIG } from '../config';
+import { DELIVERY_OPTIONS, STORAGE_CONFIG, SUBSCRIBE_CONFIG } from '../config';
 import { getCartProducts, removeCartProduct } from '../helpers/cartStorage';
 import { renderEmpty } from '../helpers/renderEmpty';
 import { confirmModal } from '../helpers/renderModal';
@@ -10,11 +10,13 @@ export class Cart {
   #cartProducts;
   #selectDeliveryOption;
   #activePromoCode;
+  #isSubscribed;
 
-  constructor(container, cartTpl, cartProducts) {
-    this.#container = container;
-    this.#cartTpl = cartTpl;
-    this.#cartProducts = cartProducts;
+  constructor(options) {
+    this.#container = options.container;
+    this.#cartTpl = options.cartTpl;
+    this.#cartProducts = options.cartProducts;
+    this.#isSubscribed = options.isSubscribed;
   }
 
   init() {
@@ -187,16 +189,16 @@ export class Cart {
     const totalCount = carts.reduce((sum, cart) => sum + cart.quantity, 0);
     const subtotal = carts.reduce((sum, cart) => sum + cart.price * cart.quantity, 0);
 
-    const containerRadioOptions = document.querySelector('.order-summary__options');
-
-    containerRadioOptions.addEventListener('click', (e) => {});
-
     const countEl = document.querySelector('[data-cart="count"]');
     const subtotalEl = document.querySelector('[data-cart="subtotal"]');
 
     const discountRowEl = document.querySelector('[data-cart="discount-row"]');
     const promoCodeEl = document.querySelector('[data-cart="promo-code"]');
     const discountEl = document.querySelector('[data-cart="discount"]');
+
+    const subDiscountRowEl = document.querySelector('[data-cart="sub-discount-row"]');
+    const subDiscountPercentEl = document.querySelector('[data-cart="sub-discount-percent"]');
+    const subDiscountEl = document.querySelector('[data-cart="sub-discount"]');
 
     const deliveryNameEl = document.querySelector('[data-cart="delivery-name"]');
     const deliveryPriceEl = document.querySelector('[data-cart="delivery-price"]');
@@ -213,20 +215,31 @@ export class Cart {
     console.log(this.#selectDeliveryOption.price);
     console.log(subtotal);
 
-    const total = this.#selectDeliveryOption.price + subtotal;
-    totalEl.textContent = `${STORAGE_CONFIG.currency}${total.toFixed(2)}`;
+    let promoDiscount = 0;
+    let subDiscount = 0;
 
     if (this.#activePromoCode) {
-      discountRowEl.removeAttribute('hidden');
+      discountRowEl.hidden = false;
 
       const discountPercent = this.#activePromoCode?.discount ?? 0;
-      const discountAmount = total * (discountPercent / 100);
+      promoDiscount = Math.round(subtotal * (discountPercent / 100) * 100) / 100;
 
       promoCodeEl.textContent = this.#activePromoCode?.promo;
-      discountEl.textContent = `-${STORAGE_CONFIG.currency}${discountAmount.toFixed(2)}`;
-
-      totalEl.textContent = `${STORAGE_CONFIG.currency}${(total - discountAmount).toFixed(2)}`;
+      discountEl.textContent = `-${STORAGE_CONFIG.currency}${promoDiscount.toFixed(2)}`;
     }
+
+    if (this.#isSubscribed) {
+      subDiscountRowEl.hidden = false;
+      
+      const discountPercent = SUBSCRIBE_CONFIG.subscribeDiscountPercent ?? 0;
+      subDiscount = Math.round(subtotal * (discountPercent / 100) * 100) / 100;
+
+      subDiscountPercentEl.textContent = `${discountPercent}`;
+      subDiscountEl.textContent = `−${STORAGE_CONFIG.currency}${subDiscount.toFixed(2)}`;
+    }
+
+    const finalTotal = subtotal - promoDiscount - subDiscount + this.#selectDeliveryOption.price;
+    totalEl.textContent = `${STORAGE_CONFIG.currency}${finalTotal.toFixed(2)}`;
   }
 
   #promoAction() {

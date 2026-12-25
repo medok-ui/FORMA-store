@@ -8,6 +8,7 @@
       name="description"
       content="FORMA — интернет-магазин минималистичной техники, акустики и предметов для дома."
     />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
     <link rel="stylesheet" href="./src/scss/main.scss" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -160,21 +161,20 @@
                 Узнавай первым о новых коллекциях и закрытых распродажах.
               </p>
               <ul class="subscribe__box-list">
-                <li class="subscribe__box-item">−15% на первый заказ</li>
-                <li class="subscribe__box-item">Ранний доступ к дропам</li>
-                <li class="subscribe__box-item">Отписка в 1 клик</li>
               </ul>
             </div>
             <div class="subscribe__box-right">
-              <form class="subscribe__box-form" method="POST">
+              <form class="subscribe__box-form" >
                 <input
                   class="subscribe__box-input"
                   type="email"
                   name="email"
+                  required
                   id="email"
                   placeholder="Твой e-mail"
+                  pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
                 />
-                <button class="subscribe__box-btn btn btn--primary">Подписаться</button>
+                <button type="submit" class="subscribe__box-btn btn btn--primary">Подписаться</button>
               </form>
               <p class="subscribe__box-desc">
                 Нажимая «Подписаться», ты соглашаешься получать письма о новинках FORMA.

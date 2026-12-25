@@ -8,6 +8,7 @@
       name="description"
       content="FORMA — интернет-магазин минималистичной техники, акустики и предметов для дома."
     />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
     <link rel="stylesheet" href="./src/scss/main.scss" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -221,6 +222,18 @@
                     <strong
                       class="order-summary__value order-summary__value--discount"
                       data-cart="discount"
+                    >
+                      −$0.00
+                    </strong>
+                  </div>
+
+                  <div class="order-summary__row" data-cart="sub-discount-row" hidden>
+                    <span class="order-summary__label">
+                      Скидка за подписку (−<span data-cart="sub-discount-percent"></span>%)
+                    </span>
+                    <strong
+                      class="order-summary__value order-summary__value--discount"
+                      data-cart="sub-discount"
                     >
                       −$0.00
                     </strong>

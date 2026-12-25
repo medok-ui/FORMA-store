@@ -4,6 +4,7 @@ import { ProductsApi } from '../api/ProductsApi.js';
 import { loaderSection } from '../helpers/loaderSection';
 
 export class ProductPage {
+  // #f00 Мелькает не полная страница!!!
   #productId = new URLSearchParams(window.location.search).get('id');
   #detail;
 
