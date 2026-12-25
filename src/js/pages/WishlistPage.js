@@ -58,6 +58,7 @@ export class WishlistPage {
       updateHeaderCounts();
     });
 
+    // при удалений карточки по кнопки и попытки добавить все в корзину та карточка добовляется тоже в корзину #f00
     addToCartBtn.addEventListener('click', async () => {
       const ok = await confirmModal(
         'Вы точно хотите переместить все товары избранного в корзину?',
@@ -66,6 +67,8 @@ export class WishlistPage {
       );
       if (!ok) return;
       const cartIds = new Set(getCartProducts().map((c) => c.id));
+
+      this.#wishProducts = getWishProducts();
 
       this.#wishProducts.forEach((wishProduct) => {
         if (cartIds.has(wishProduct.id)) return;

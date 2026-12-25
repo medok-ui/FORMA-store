@@ -53,6 +53,10 @@ export class Cart {
       removeCartProduct(productId);
       this.#renderOrderSummary();
 
+      updateHeaderCounts();
+
+      this.#renderCartProducts();
+
       if (this.#cartProducts.length === 0) {
         renderEmpty({
           container: document.querySelector('[data-cart="cart-main"]'),
@@ -63,7 +67,6 @@ export class Cart {
         });
         return;
       }
-      this.#renderCartProducts();
     });
 
     this.#promoAction();

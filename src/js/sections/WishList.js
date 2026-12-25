@@ -93,16 +93,25 @@ export class WishList {
   }
 
   #bindEvents() {
-    this.#container.addEventListener('click', (e) => {
-      if (!e.target.closest('.product-card__wish')) return;
-      console.log('click');
+    // при удалений карточки по кнопки и попытки добавить все в корзину та карточка добовляется тоже в корзину #f00
+    this.#container.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.product-card__wish');
+      if (!btn) return;
 
-      const cardId = e.target.closest('[data-id]').dataset.id;
-      const currentCard = this.#wishProducts.find((card) => card.id === Number(cardId));
+      const ok = await confirmModal(
+        'Вы точно хотите удалить товар из избранного?',
+        'Удалить товар?',
+      );
+      if (!ok) return;
 
-      toggleWishProduct(currentCard);
-      this.#wishProducts = getWishProducts();
-      updateHeaderCounts();
+      const cardId = Number(e.target.closest('[data-id]').dataset.id);
+      console.log(cardId);
+
+      removeWishProduct(cardId);
+
+      this.#wishProducts = this.#wishProducts.filter((p) => p.id !== cardId);
+
+      this.#renderWishCards();
 
       if (this.#wishProducts.length === 0) {
         renderEmpty({
@@ -110,9 +119,10 @@ export class WishList {
           icon: '♡',
           title: 'В избранном пока пусто',
           text: 'Сохраняйте понравившиеся товары, чтобы вернуться к ним позже.',
-          tag: 'li',
+          tag: 'div',
         });
       }
+      updateHeaderCounts();
     });
 
     this.#container.addEventListener('click', (e) => {
