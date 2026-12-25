@@ -27,6 +27,7 @@ export class Catalog {
   #renderHeader() {
     if (!this.#mainContainer || !this.#catalog) return;
     const count = this.#mainContainer.querySelector('[data-catalog="count"]');
+    // #f00 БАГ !!!
     count.textContent = this.#catalog.length;
 
     const controls = this.#mainContainer.querySelector('[data-catalog="controls"]');
@@ -63,6 +64,7 @@ export class Catalog {
   }
 
   #renderCatalog() {
+    // #f00 СДЕЛАТЬ ПОДГРУЗКУ ТАВАРОВ
     renderCardFn(this.#catalog, this.#tplCard, this.#catalogContainer);
   }
 

@@ -58,7 +58,7 @@ export const FEATURES = [
   {
     id: 'delivery',
     title: 'Быстрая доставка',
-    description: `Отправляем в день заказа. Бесплатно при покупке от ${STORAGE_CONFIG.promo.freeShippingThreshold}.`,
+    description: `Отправляем в день заказа. Бесплатно при покупке от ${STORAGE_CONFIG.currency}${STORAGE_CONFIG.promo.freeShippingThreshold}.`,
     icon: new URL('../../assets/icons/delivery.svg', import.meta.url).href,
   },
   {
