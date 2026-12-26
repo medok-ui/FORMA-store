@@ -47,7 +47,7 @@ export class Subscription {
         return;
       }
 
-      const isSubscripted = window.localStorage.getItem('isSubscribed') === 'true';
+      const isSubscripted = JSON.parse(window.localStorage.getItem('isSubscribed')) === true;
       console.log(isSubscripted);
 
       if (isSubscripted) {
@@ -55,9 +55,21 @@ export class Subscription {
         return;
       }
 
+      const isFirstOrder = window.localStorage.getItem('isFirstOrder') !== 'false';
+      console.log(isFirstOrder);
+
       this.#subscriptionInput.value = '';
       window.localStorage.setItem('isSubscribed', 'true');
       console.log(this.#subConfig);
+
+      if (!isFirstOrder) {
+        alertModal(
+          `Вы успешно подписались на рассылку FORMA! Скидка −${this.#subConfig.subscribeDiscountPercent}% действует только на первый заказ, поэтому сейчас она не активируется.`,
+          'Вы подписаны!',
+          'Понятно',
+        );
+        return;
+      }
 
       alertModal(
         `Скидка −${this.#subConfig.subscribeDiscountPercent}% на первый заказ активирована и применится автоматически в корзине.`,

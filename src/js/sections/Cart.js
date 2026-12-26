@@ -1,7 +1,7 @@
 import { DELIVERY_OPTIONS, STORAGE_CONFIG, SUBSCRIBE_CONFIG } from '../config';
-import { getCartProducts, removeCartProduct } from '../helpers/cartStorage';
+import { clearCartProducts, getCartProducts, removeCartProduct } from '../helpers/cartStorage';
 import { renderEmpty } from '../helpers/renderEmpty';
-import { confirmModal } from '../helpers/renderModal';
+import { alertModal, confirmModal } from '../helpers/renderModal';
 import { updateHeaderCounts } from '../helpers/updateHeaderCounts';
 
 export class Cart {
@@ -76,6 +76,7 @@ export class Cart {
   }
 
   #renderCartProducts() {
+    //#f00 добавить старую цену и шильдик
     const cards = this.#cartProducts.map((cartProduct) => {
       const clone = this.#cartTpl.content.cloneNode(true);
 
@@ -185,6 +186,7 @@ export class Cart {
 
   #renderOrderSummary() {
     const carts = getCartProducts();
+    const isFirstOrder = window.localStorage.getItem('isFirstOrder') !== 'false';
 
     const totalCount = carts.reduce((sum, cart) => sum + cart.quantity, 0);
     const subtotal = carts.reduce((sum, cart) => sum + cart.price * cart.quantity, 0);
@@ -228,9 +230,9 @@ export class Cart {
       discountEl.textContent = `-${STORAGE_CONFIG.currency}${promoDiscount.toFixed(2)}`;
     }
 
-    if (this.#isSubscribed) {
+    if (this.#isSubscribed && isFirstOrder) {
       subDiscountRowEl.hidden = false;
-      
+
       const discountPercent = SUBSCRIBE_CONFIG.subscribeDiscountPercent ?? 0;
       subDiscount = Math.round(subtotal * (discountPercent / 100) * 100) / 100;
 
@@ -243,6 +245,9 @@ export class Cart {
   }
 
   #promoAction() {
+    const codesObj = STORAGE_CONFIG.promo.codes;
+    const mainCode = STORAGE_CONFIG.promo.code;
+
     const promoRoot = document.querySelector('[data-promo="root"]');
 
     const promoCodeExample = promoRoot.querySelector('[data-promo="code"]');
@@ -252,29 +257,39 @@ export class Cart {
     const promoBtn = promoRoot.querySelector('[data-promo="btn"]');
     const promoMessage = promoRoot.querySelector('[data-promo="message"]');
 
-    const promo = STORAGE_CONFIG.promo.code;
-    const discount = STORAGE_CONFIG.promo.firstOrderDiscountPercent;
-
-    promoCodeExample.textContent = promo;
-    promoDiscountExample.textContent = `${discount}%`;
+    promoCodeExample.textContent = mainCode;
+    promoDiscountExample.textContent = `${codesObj[mainCode]}%`;
 
     promoForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (promoInput.readOnly) return;
 
-      const inputValue = promoInput.value.trim().toLowerCase();
+      const codes = Object.keys(codesObj);
 
-      if (inputValue === promo.toLowerCase()) {
-        promoMessage.className = 'cart__promo-message cart__promo-message--success';
-        promoMessage.textContent = `✓ Промокод ${promo} применён (−${discount}%)`;
-        promoInput.readOnly = true;
+      const inputValue = promoInput.value.trim();
+      const currentPromoCode = codes.find((code) => code === inputValue.toUpperCase()) ?? null;
+      const usedPromos = JSON.parse(window.localStorage.getItem('usedPromos')) ?? [];
+      console.log(usedPromos);
 
-        this.#activePromoCode = { promo, discount: Number(discount) };
-        this.#renderOrderSummary();
+      if (usedPromos.includes(currentPromoCode)) {
+        alertModal(
+          `Промокод ${currentPromoCode} уже был использован.`,
+          'Промокод уже использован',
+          'Понятно',
+        );
         return;
       }
-      promoMessage.className = 'cart__promo-message cart__promo-message--error';
-      promoMessage.textContent = 'Промокод не найден';
+
+      if (!currentPromoCode) {
+        alertModal(`Промокод ${inputValue} не найден.`, 'Неверный промокод', 'Понятно');
+        return;
+      }
+      promoMessage.className = 'cart__promo-message cart__promo-message--success';
+      promoMessage.textContent = `✓ Промокод ${currentPromoCode} применён (−${codesObj[currentPromoCode]}%)`;
+
+      promoInput.readOnly = true;
+      this.#activePromoCode = { promo: currentPromoCode, discount: codesObj[currentPromoCode] };
+      this.#renderOrderSummary();
     });
   }
 
@@ -290,10 +305,19 @@ export class Cart {
       }
 
       if (e.target.closest('.checkout-form__btn--next')) {
-        this.#goToStep(3);
         e.preventDefault();
+        this.#goToStep(3);
+        if (this.#activePromoCode) {
+          const usedPromos = JSON.parse(window.localStorage.getItem('usedPromos')) ?? [];
 
-        removeCartProduct();
+          usedPromos.push(this.#activePromoCode.promo);
+          window.localStorage.setItem('usedPromos', JSON.stringify(usedPromos));
+        }
+
+        window.localStorage.setItem('isFirstOrder', 'false');
+
+        clearCartProducts();
+        updateHeaderCounts();
       }
     });
   }

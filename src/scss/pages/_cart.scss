@@ -388,20 +388,6 @@
   align-items: center;
   gap: 0.75rem;
 
-  &__icon {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-
-    display: grid;
-    place-items: center;
-    font-size: 1.25rem;
-    font-weight: 700;
-
-    background: $color-sale;
-    color: $text-inverse;
-  }
-
   &__title {
     font-size: 1.375rem;
     font-weight: 600;
@@ -410,6 +396,40 @@
   &__text {
     color: $text-secondary;
     font-size: 0.875rem;
+  }
+
+  &__details {
+    width: 100%;
+    max-width: 26rem;
+    margin: 0.75rem 0;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    background-color: $bg-subtle;
+    border: 1px solid $border-light;
+    @include flex-col(10px);
+    text-align: left;
+  }
+
+  &__row {
+    @include flex-between(16px);
+    padding-bottom: 10px;
+    border-bottom: 1px solid $border-light;
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+  }
+
+  &__label {
+    @include body-s;
+    color: $text-secondary;
+  }
+
+  &__value {
+    @include body-m-medium;
+    color: $text-primary;
+    text-align: right;
   }
 
   &__btn {

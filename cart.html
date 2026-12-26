@@ -217,13 +217,12 @@
 
                   <div class="order-summary__row" data-cart="discount-row" hidden>
                     <span class="order-summary__label">
-                      Скидка (<span data-cart="promo-code">FORMA15</span>)
+                      Скидка за промокод (<span data-cart="promo-code"></span>)
                     </span>
                     <strong
                       class="order-summary__value order-summary__value--discount"
                       data-cart="discount"
                     >
-                      −$0.00
                     </strong>
                   </div>
 
@@ -235,7 +234,6 @@
                       class="order-summary__value order-summary__value--discount"
                       data-cart="sub-discount"
                     >
-                      −$0.00
                     </strong>
                   </div>
                 </div>
@@ -316,14 +314,33 @@
           </form>
 
           <div class="order-success" data-step-panel="3" hidden>
-            <span class="order-success__icon" aria-hidden="true">✓</span>
             <h2 class="order-success__title">
-              Заказ <span data-order="number">#FM-2048</span> оформлен
+              Ваш заказ <span data-order="number">#FM-2048</span> оформлен!
             </h2>
-            <p class="order-success__text">Подтверждение и трек-номер отправлены на вашу почту.</p>
-            <a href="catalog.html" class="order-success__btn btn btn--primary">
-              Вернуться в каталог
-            </a>
+            <p class="order-success__text">
+              Спасибо за покупку в FORMA! Мы уже собираем заказ и скоро свяжемся с вами по
+              указанному телефону.
+            </p>
+            <dl class="order-success__details">
+              <div class="order-success__row">
+                <dt class="order-success__label">Получатель</dt>
+                <dd class="order-success__value" data-order="name"></dd>
+              </div>
+              <div class="order-success__row">
+                <dt class="order-success__label">Телефон</dt>
+                <dd class="order-success__value" data-order="phone"></dd>
+              </div>
+              <div class="order-success__row">
+                <dt class="order-success__label">Адрес</dt>
+                <dd class="order-success__value" data-order="address"></dd>
+              </div>
+              <div class="order-success__row">
+                <dt class="order-success__label">Оплата</dt>
+                <dd class="order-success__value" data-order="payment"></dd>
+              </div>
+            </dl>
+
+            <a href="catalog.html" class="order-success__btn btn btn--primary">В каталог</a>
           </div>
         </div>
       </section>

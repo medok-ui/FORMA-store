@@ -4,8 +4,15 @@ export const STORAGE_CONFIG = {
 
   promo: {
     freeShippingThreshold: 75,
-    firstOrderDiscountPercent: 15,
+    firstOrderDiscountPercent: 5,
     code: 'FORMA15',
+    codes: {
+      FORMA15: 15,
+      WHITEMAKS: 15,
+      MEDOK: 20,
+      BARYL: 10,
+      FRONTEND: 15,
+    },
   },
 };
 
