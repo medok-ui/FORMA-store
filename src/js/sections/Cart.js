@@ -78,6 +78,8 @@ export class Cart {
   #renderCartProducts() {
     //#f00 добавить старую цену и шильдик
     const cards = this.#cartProducts.map((cartProduct) => {
+      console.log(cartProduct);
+
       const clone = this.#cartTpl.content.cloneNode(true);
 
       const rowEl = clone.querySelector('.cart-item');
@@ -88,6 +90,11 @@ export class Cart {
       const qtyEl = clone.querySelector('[data-cart-item="qty"]');
       const totalEl = clone.querySelector('[data-cart-item="total"]');
 
+      const discountWrapEl = clone.querySelector('[data-cart-item="discount-wrap"]');
+      const oldTotalEl = clone.querySelector('[data-cart-item="old-total"]');
+      const discountBadgeEl = clone.querySelector('[data-cart-item="discount"]');
+      const savingEl = clone.querySelector('[data-cart-item="saving"]');
+
       imgLinkEl.href = `product.html?id=${cartProduct.id}`;
       rowEl.dataset.id = cartProduct.id;
 
@@ -96,6 +103,19 @@ export class Cart {
 
       metaEl.textContent = `Цвет: ${cartProduct.selectedColor.name} · ${STORAGE_CONFIG.currency}${cartProduct.price.toFixed(2)} / шт`;
       titleEl.textContent = cartProduct.title;
+
+      const discount = Math.round(cartProduct.discountPercentage);
+
+      if (discount > 0) {
+        const calcOldPrice = cartProduct.price / (1 - cartProduct.discountPercentage / 100);
+        discountBadgeEl.textContent = `-${discount}%`;
+        oldTotalEl.textContent = `${STORAGE_CONFIG.currency}${calcOldPrice.toFixed(2)}`;
+        savingEl.textContent = `Эканомия: ${STORAGE_CONFIG.currency}${Math.abs(calcOldPrice - cartProduct.price).toFixed(2)}`;
+      } else {
+        discountWrapEl.remove();
+        discountBadgeEl.remove();
+        oldTotalEl.remove();
+      }
       qtyEl.textContent = cartProduct.quantity;
       totalEl.textContent = `${STORAGE_CONFIG.currency}${(cartProduct.price * cartProduct.quantity).toFixed(2)}`;
 

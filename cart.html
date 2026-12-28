@@ -360,7 +360,10 @@
                 />
               </a>
               <div class="cart-item__info">
-                <a class="cart-item__title" href="#!"></a>
+                <div class="cart-item__head">
+                  <a class="cart-item__title" href="#!"></a>
+                  <span class="badge badge--sale cart-item__badge" data-cart-item="discount"></span>
+                </div>
                 <span class="cart-item__meta" data-cart-item="meta"></span>
                 <button type="button" class="cart-item__remove" data-cart-item="remove">
                   ✕ Удалить
@@ -390,7 +393,11 @@
             </div>
           </td>
           <td>
-            <span class="cart-item__total" data-cart-item="total"></span>
+            <div class="cart-item__prices">
+              <strong class="cart-item__total" data-cart-item="total"></strong>
+              <s class="cart-item__old-total" data-cart-item="old-total"></s>
+              <span class="cart-item__saving" data-cart-item="saving"></span>
+            </div>
           </td>
         </tr>
       </template>
