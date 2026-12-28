@@ -9,7 +9,7 @@
   "description": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "parcel index.html catalog.html product.html wishlist.html cart.html"
+    "start": "parcel src/*.html"
   },
   "keywords": [],
   "type": "commonjs",

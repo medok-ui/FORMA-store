@@ -1,9 +1,9 @@
-import { NAV_ITEMS, STORAGE_CONFIG } from './src/js/config.js';
+import { NAV_ITEMS, STORAGE_CONFIG } from './config.js';
 
-import { Header } from './src/js/components/Header.js';
-import { Footer } from './src/js/components/Footer.js';
-import { Search } from './src/js/components/Search.js';
-import { syncCardsState } from './src/js/helpers/syncCardsState.js';
+import { Header } from './components/Header.js';
+import { Footer } from './components/Footer.js';
+import { Search } from './components/Search.js';
+import { syncCardsState } from './helpers/syncCardsState.js';
 
 class Main {
   #header;
@@ -54,14 +54,14 @@ class Main {
   async initPage(page) {
     // так подсказал ИИ. идею я понял и логику as well
     const pages = {
-      home: () => import('./src/js/pages/HomePage.js').then((m) => new m.HomePage().init()),
+      home: () => import('./pages/HomePage.js').then((m) => new m.HomePage().init()),
       catalog: () =>
-        import('./src/js/pages/CatalogPage.js').then((m) => new m.CatalogPage().init()),
+        import('./pages/CatalogPage.js').then((m) => new m.CatalogPage().init()),
       product: () =>
-        import('./src/js/pages/ProductPage.js').then((m) => new m.ProductPage().init()),
+        import('./pages/ProductPage.js').then((m) => new m.ProductPage().init()),
       wishlist: () =>
-        import('./src/js/pages/WishlistPage.js').then((m) => new m.WishlistPage().init()),
-      cart: () => import('./src/js/pages/CartPage.js').then((m) => new m.CartPage().init()),
+        import('./pages/WishlistPage.js').then((m) => new m.WishlistPage().init()),
+      cart: () => import('./pages/CartPage.js').then((m) => new m.CartPage().init()),
     };
     this.#header.updateNav();
     await pages[page]?.();
