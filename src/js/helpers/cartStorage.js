@@ -1,4 +1,5 @@
 export function addToCard(product) {
+  if (!product) return;
   const products = getCartProducts();
   products.push(product);
   localStorage.setItem('cartList', JSON.stringify(products));

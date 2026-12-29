@@ -1,12 +1,17 @@
 import { STORAGE_CONFIG } from '../config.js';
 import { addToCard, getCartProducts, removeCartProduct } from './cartStorage.js';
-import { alertModal, confirmModal, modal } from './renderModal.js';
+import { confirmModal } from './renderModal.js';
 import { renderStarsFn } from './renderStars.js';
 import { updateHeaderCounts } from './updateHeaderCounts.js';
 import { getWishProducts, toggleWishProduct } from './wishlistStorage.js';
 
+const productsByContainer = new WeakMap();
+
 export function renderCardFn(products, tplCard, container) {
   if (!products || !tplCard || !container) return;
+  const isFirstRender = !productsByContainer.has(container);
+  productsByContainer.set(container, products);
+
   const wishIds = new Set(getWishProducts().map((p) => p.id));
   const carts = getCartProducts();
 
@@ -73,8 +78,17 @@ export function renderCardFn(products, tplCard, container) {
     return clone;
   });
 
+  if (isFirstRender) {
+    bindEvents(container);
+  }
+
+  container.replaceChildren(...cards);
+}
+
+function bindEvents(container) {
   container.addEventListener('click', (e) => {
     if (!e.target.closest('.product-card__wish')) return;
+    const products = productsByContainer.get(container);
 
     const productId = e.target.closest('[data-id]').dataset.id;
     const product = products.find((p) => p.id === Number(productId));
@@ -93,6 +107,7 @@ export function renderCardFn(products, tplCard, container) {
   container.addEventListener('click', (e) => {
     const btn = e.target.closest('.product-card__quick-add');
     if (!btn) return;
+    const products = productsByContainer.get(container);
 
     const card = e.target.closest('[data-id]');
     const qty = card.querySelector('[data-product="qty"]');
@@ -104,6 +119,9 @@ export function renderCardFn(products, tplCard, container) {
 
     const productId = e.target.closest('[data-id]').dataset.id;
     const product = products.find((p) => p.id === Number(productId));
+
+    if (!product?.id) return;
+
     addToCard(product);
     updateHeaderCounts();
 
@@ -189,6 +207,4 @@ export function renderCardFn(products, tplCard, container) {
     quantityEl.textContent = String(currentCart.quantity);
     localStorage.setItem('cartList', JSON.stringify(carts));
   });
-
-  container.replaceChildren(...cards);
 }
