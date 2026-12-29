@@ -11,6 +11,15 @@ export class Cart {
   #selectDeliveryOption;
   #activePromoCode;
   #isSubscribed;
+  #carts = getCartProducts() ?? [];
+
+  get #subtotal() {
+    return this.#carts.reduce((sum, cart) => sum + cart.price * cart.quantity, 0);
+  }
+
+  get #isFreeShipping() {
+    return this.#subtotal >= STORAGE_CONFIG.promo.freeShippingThreshold;
+  }
 
   constructor(options) {
     this.#container = options.container;
@@ -71,12 +80,60 @@ export class Cart {
       }
     });
 
+    this.#container.addEventListener('click', (e) => {
+      const qtyBox = e.target.closest('.cart-item__qty');
+      const cartBox = e.target.closest('.cart-item');
+      if (!qtyBox) return;
+
+      const cartId = e.target.closest('[data-id]').dataset.id;
+      const saveCarts = getCartProducts();
+      const cart = saveCarts.find((c) => c.id === Number(cartId));
+
+      let currentQuantity = cart.quantity;
+
+      const decreaseBtn = e.target.closest('[data-cart-item="decrease"]');
+      const qty = qtyBox.querySelector('.cart-item__qty-value');
+      const totalEl = cartBox.querySelector('.cart-item__total');
+      const oldTotalEl = cartBox.querySelector('[data-cart-item="old-total"]');
+      const savingEl = cartBox.querySelector('[data-cart-item="saving"]');
+      const increaseBtn = e.target.closest('[data-cart-item="increase"]');
+
+      const oldPrice = cart.price / (1 - cart.discountPercentage / 100);
+
+      if (decreaseBtn) {
+        currentQuantity > 1 ? (currentQuantity -= 1) : currentQuantity;
+        qty.textContent = String(currentQuantity);
+
+        cart.quantity = currentQuantity;
+        totalEl.textContent = `${STORAGE_CONFIG.currency}${(cart.price * cart.quantity).toFixed(2)}`;
+        savingEl.textContent = `Экономия: ${STORAGE_CONFIG.currency}${Math.abs((oldPrice - cart.price) * cart.quantity).toFixed(2)}`;
+        localStorage.setItem('cartList', JSON.stringify(saveCarts));
+
+        this.#renderOrderSummary();
+      }
+      if (increaseBtn) {
+        if (currentQuantity >= cart.stock) return;
+        currentQuantity >= 1 ? (currentQuantity += 1) : currentQuantity;
+        qty.textContent = String(currentQuantity);
+
+        cart.quantity = currentQuantity;
+        totalEl.textContent = `${STORAGE_CONFIG.currency}${(cart.price * cart.quantity).toFixed(2)}`;
+        savingEl.textContent = `Экономия: ${STORAGE_CONFIG.currency}${Math.abs((oldPrice - cart.price) * cart.quantity).toFixed(2)}`;
+
+        localStorage.setItem('cartList', JSON.stringify(saveCarts));
+
+        this.#renderOrderSummary();
+      }
+    });
+
     this.#promoAction();
     this.#initSteps();
+
+    console.log(this.#subtotal);
+    console.log(this.#isFreeShipping);
   }
 
   #renderCartProducts() {
-    //#f00 добавить старую цену и шильдик
     const cards = this.#cartProducts.map((cartProduct) => {
       console.log(cartProduct);
 
@@ -110,7 +167,7 @@ export class Cart {
         const calcOldPrice = cartProduct.price / (1 - cartProduct.discountPercentage / 100);
         discountBadgeEl.textContent = `-${discount}%`;
         oldTotalEl.textContent = `${STORAGE_CONFIG.currency}${calcOldPrice.toFixed(2)}`;
-        savingEl.textContent = `Эканомия: ${STORAGE_CONFIG.currency}${Math.abs(calcOldPrice - cartProduct.price).toFixed(2)}`;
+        savingEl.textContent = `Экономия: ${STORAGE_CONFIG.currency}${Math.abs((calcOldPrice - cartProduct.price) * cartProduct.quantity).toFixed(2)}`;
       } else {
         discountWrapEl.remove();
         discountBadgeEl.remove();
@@ -122,46 +179,25 @@ export class Cart {
       return clone;
     });
 
-    this.#container.addEventListener('click', (e) => {
-      const qtyBox = e.target.closest('.cart-item__qty');
-      const cartBox = e.target.closest('.cart-item');
-      if (!qtyBox) return;
-
-      const cartId = e.target.closest('[data-id]').dataset.id;
-      const saveCarts = getCartProducts();
-      const cart = saveCarts.find((c) => c.id === Number(cartId));
-
-      let currentQuantity = cart.quantity;
-
-      const decreaseBtn = e.target.closest('[data-cart-item="decrease"]');
-      const qty = qtyBox.querySelector('.cart-item__qty-value');
-      const totalEl = cartBox.querySelector('.cart-item__total');
-      const increaseBtn = e.target.closest('[data-cart-item="increase"]');
-
-      if (decreaseBtn) {
-        currentQuantity > 1 ? (currentQuantity -= 1) : currentQuantity;
-        qty.textContent = String(currentQuantity);
-
-        cart.quantity = currentQuantity;
-        totalEl.textContent = `${STORAGE_CONFIG.currency}${(cart.price * cart.quantity).toFixed(2)}`;
-
-        localStorage.setItem('cartList', JSON.stringify(saveCarts));
-        this.#renderOrderSummary();
-      }
-      if (increaseBtn) {
-        if (currentQuantity >= cart.stock) return;
-        currentQuantity >= 1 ? (currentQuantity += 1) : currentQuantity;
-        qty.textContent = String(currentQuantity);
-
-        cart.quantity = currentQuantity;
-        totalEl.textContent = `${STORAGE_CONFIG.currency}${(cart.price * cart.quantity).toFixed(2)}`;
-
-        localStorage.setItem('cartList', JSON.stringify(saveCarts));
-        this.#renderOrderSummary();
-      }
-    });
-
     this.#container.replaceChildren(...cards);
+  }
+
+  #createSummaryRow({ label, value, isDiscount = false }) {
+    const rowEl = document.createElement('li');
+    rowEl.className = 'order-summary__row';
+
+    const labelEl = document.createElement('span');
+    labelEl.className = 'order-summary__label';
+    labelEl.textContent = label;
+
+    const valueEl = document.createElement('strong');
+    valueEl.className = isDiscount
+      ? 'order-summary__value order-summary__value--discount'
+      : 'order-summary__value';
+    valueEl.textContent = value;
+
+    rowEl.append(labelEl, valueEl);
+    return rowEl;
   }
 
   #renderDeliveryOptions() {
@@ -182,7 +218,7 @@ export class Cart {
       radio.className = 'order-summary__radio';
       radio.type = 'radio';
       radio.name = 'delivery';
-      radio.checked = option.id === 'standard' ? true : false;
+      radio.checked = option.id === (this.#selectDeliveryOption?.id ?? 'standard');
       radio.value = option.id;
 
       console.log(option);
@@ -192,8 +228,14 @@ export class Cart {
       title.textContent = option.label;
 
       const price = document.createElement('strong');
-      price.className = 'order-summary__price';
-      price.textContent = `${STORAGE_CONFIG.currency}${option.price.toFixed(2)}`;
+      price.className =
+        option.price === 0 || this.#isFreeShipping
+          ? 'order-summary__price--free'
+          : 'order-summary__price';
+      price.textContent =
+        option.price === 0 || this.#isFreeShipping
+          ? 'Бесплатно'
+          : `${STORAGE_CONFIG.currency}${option.price.toFixed(2)}`;
 
       item.append(optionEl);
       optionEl.append(inputWrap, price);
@@ -205,63 +247,82 @@ export class Cart {
   }
 
   #renderOrderSummary() {
-    const carts = getCartProducts();
+    this.#carts = getCartProducts();
+    this.#renderDeliveryOptions();
+    const rows = [];
     const isFirstOrder = window.localStorage.getItem('isFirstOrder') !== 'false';
 
-    const totalCount = carts.reduce((sum, cart) => sum + cart.quantity, 0);
-    const subtotal = carts.reduce((sum, cart) => sum + cart.price * cart.quantity, 0);
+    const listEl = document.querySelector('[data-order-summary="list"]');
 
-    const countEl = document.querySelector('[data-cart="count"]');
-    const subtotalEl = document.querySelector('[data-cart="subtotal"]');
-
-    const discountRowEl = document.querySelector('[data-cart="discount-row"]');
-    const promoCodeEl = document.querySelector('[data-cart="promo-code"]');
-    const discountEl = document.querySelector('[data-cart="discount"]');
-
-    const subDiscountRowEl = document.querySelector('[data-cart="sub-discount-row"]');
-    const subDiscountPercentEl = document.querySelector('[data-cart="sub-discount-percent"]');
-    const subDiscountEl = document.querySelector('[data-cart="sub-discount"]');
-
-    const deliveryNameEl = document.querySelector('[data-cart="delivery-name"]');
-    const deliveryPriceEl = document.querySelector('[data-cart="delivery-price"]');
-
-    const totalEl = document.querySelector('[data-cart="total"]');
-
-    countEl.textContent = totalCount;
-    subtotalEl.textContent = `${STORAGE_CONFIG.currency}${subtotal.toFixed(2)}`;
-    console.log(this.#selectDeliveryOption);
-
-    deliveryNameEl.textContent = this.#selectDeliveryOption.label;
-    deliveryPriceEl.textContent = `${STORAGE_CONFIG.currency}${this.#selectDeliveryOption.price}`;
-
-    console.log(this.#selectDeliveryOption.price);
-    console.log(subtotal);
+    const totalEl = document.querySelector('[data-order-summary="total"]');
+    const totalCount = this.#carts.reduce((sum, cart) => sum + cart.quantity, 0);
 
     let promoDiscount = 0;
     let subDiscount = 0;
+    let firstOrderDiscount = 0;
+
+    rows.push(
+      this.#createSummaryRow({
+        label: `Товары (${totalCount})`,
+        value: `${STORAGE_CONFIG.currency}${Number(this.#subtotal).toFixed(2)}`,
+      }),
+    );
+
+    rows.push(
+      this.#createSummaryRow({
+        label: `${this.#isFreeShipping ? `Бесплатная доставка за заказ от ${STORAGE_CONFIG.currency}${STORAGE_CONFIG.promo.freeShippingThreshold} (${this.#selectDeliveryOption.label})` : `Доставка (${this.#selectDeliveryOption.label})`} `,
+        value: `${this.#selectDeliveryOption.price === 0 || this.#isFreeShipping ? 'Бесплатно' : `${STORAGE_CONFIG.currency}${this.#selectDeliveryOption.price.toFixed(2)}`}`,
+        isDiscount: this.#selectDeliveryOption.price === 0 || this.#isFreeShipping,
+      }),
+    );
 
     if (this.#activePromoCode) {
-      discountRowEl.hidden = false;
-
       const discountPercent = this.#activePromoCode?.discount ?? 0;
-      promoDiscount = Math.round(subtotal * (discountPercent / 100) * 100) / 100;
+      promoDiscount = Math.round(this.#subtotal * (discountPercent / 100) * 100) / 100;
 
-      promoCodeEl.textContent = this.#activePromoCode?.promo;
-      discountEl.textContent = `-${STORAGE_CONFIG.currency}${promoDiscount.toFixed(2)}`;
+      rows.push(
+        this.#createSummaryRow({
+          label: `Скидка по промокоду (${this.#activePromoCode?.promo})`,
+          value: `-${STORAGE_CONFIG.currency}${Number(promoDiscount).toFixed(2)}`,
+          isDiscount: true,
+        }),
+      );
+    }
+
+    if (isFirstOrder) {
+      const discountPercent = STORAGE_CONFIG.promo.firstOrderDiscountPercent ?? 0;
+      firstOrderDiscount = Math.round(this.#subtotal * (discountPercent / 100) * 100) / 100;
+
+      rows.push(
+        this.#createSummaryRow({
+          label: `Скидка за первый заказ (${discountPercent}%)`,
+          value: `-${STORAGE_CONFIG.currency}${Number(firstOrderDiscount).toFixed(2)}`,
+          isDiscount: true,
+        }),
+      );
     }
 
     if (this.#isSubscribed && isFirstOrder) {
-      subDiscountRowEl.hidden = false;
-
       const discountPercent = SUBSCRIBE_CONFIG.subscribeDiscountPercent ?? 0;
-      subDiscount = Math.round(subtotal * (discountPercent / 100) * 100) / 100;
+      subDiscount = Math.round(this.#subtotal * (discountPercent / 100) * 100) / 100;
 
-      subDiscountPercentEl.textContent = `${discountPercent}`;
-      subDiscountEl.textContent = `−${STORAGE_CONFIG.currency}${subDiscount.toFixed(2)}`;
+      rows.push(
+        this.#createSummaryRow({
+          label: `Скидка за подписку и первый заказ (${discountPercent}%)`,
+          value: `-${STORAGE_CONFIG.currency}${Number(subDiscount).toFixed(2)}`,
+          isDiscount: true,
+        }),
+      );
     }
 
-    const finalTotal = subtotal - promoDiscount - subDiscount + this.#selectDeliveryOption.price;
+    const deliveryPrice = this.#isFreeShipping ? 0 : this.#selectDeliveryOption.price;
+
+    const finalTotal =
+      this.#subtotal - promoDiscount - firstOrderDiscount - subDiscount + deliveryPrice;
     totalEl.textContent = `${STORAGE_CONFIG.currency}${finalTotal.toFixed(2)}`;
+
+    console.log(this.#isFreeShipping);
+    listEl.replaceChildren(...rows);
   }
 
   #promoAction() {

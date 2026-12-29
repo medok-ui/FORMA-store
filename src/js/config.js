@@ -3,7 +3,7 @@ export const STORAGE_CONFIG = {
   weeklyProductId: 69,
 
   promo: {
-    freeShippingThreshold: 75,
+    freeShippingThreshold: 174.99,
     firstOrderDiscountPercent: 5,
     code: 'FORMA15',
     codes: {

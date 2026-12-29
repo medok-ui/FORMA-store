@@ -96,7 +96,7 @@
           <header class="cart__header">
             <h1 class="cart__title">Корзина</h1>
 
-            <ol class="cart-steps" data-cart="steps">
+            <ol class="cart-steps" data-cart-steps="list">
               <li class="cart-steps__item active" data-step="1" aria-current="step">
                 <span class="cart-steps__num">1</span>
                 <span class="cart-steps__label">Корзина</span>
@@ -200,47 +200,13 @@
 
                 <ul class="order-summary__options"></ul>
 
-                <div>
-                  <div class="order-summary__row">
-                    <span class="order-summary__label">
-                      Товары (<span data-cart="count"></span>)
-                    </span>
-                    <strong class="order-summary__value" data-cart="subtotal"></strong>
-                  </div>
-
-                  <div class="order-summary__row">
-                    <span class="order-summary__label">
-                      Доставка (<span data-cart="delivery-name"></span>)
-                    </span>
-                    <strong class="order-summary__value" data-cart="delivery-price"></strong>
-                  </div>
-
-                  <div class="order-summary__row" data-cart="discount-row" hidden>
-                    <span class="order-summary__label">
-                      Скидка за промокод (<span data-cart="promo-code"></span>)
-                    </span>
-                    <strong
-                      class="order-summary__value order-summary__value--discount"
-                      data-cart="discount"
-                    >
-                    </strong>
-                  </div>
-
-                  <div class="order-summary__row" data-cart="sub-discount-row" hidden>
-                    <span class="order-summary__label">
-                      Скидка за подписку (−<span data-cart="sub-discount-percent"></span>%)
-                    </span>
-                    <strong
-                      class="order-summary__value order-summary__value--discount"
-                      data-cart="sub-discount"
-                    >
-                    </strong>
-                  </div>
-                </div>
+                <ul class="order-summary__list" data-order-summary="list"></ul>
 
                 <div class="order-summary__row order-summary__row--total">
                   <span class="order-summary__label order-summary__label--total">К оплате</span>
-                  <strong class="order-summary__value order-summary__value--total" data-cart="total"
+                  <strong
+                    class="order-summary__value order-summary__value--total"
+                    data-order-summary="total"
                     >$278.80</strong
                   >
                 </div>
@@ -251,7 +217,7 @@
             </div>
           </div>
 
-          <form class="checkout-form" data-checkout="form" data-step-panel="2" hidden>
+          <form class="checkout-form" data-checkout-form="form" data-step-panel="2" hidden>
             <h2 class="checkout-form__title">Доставка и оплата</h2>
 
             <div class="checkout-form__row">
@@ -315,7 +281,7 @@
 
           <div class="order-success" data-step-panel="3" hidden>
             <h2 class="order-success__title">
-              Ваш заказ <span data-order="number">#FM-2048</span> оформлен!
+              Ваш заказ <span data-order-success="number">#FM-2048</span> оформлен!
             </h2>
             <p class="order-success__text">
               Спасибо за покупку в FORMA! Мы уже собираем заказ и скоро свяжемся с вами по
@@ -324,19 +290,19 @@
             <dl class="order-success__details">
               <div class="order-success__row">
                 <dt class="order-success__label">Получатель</dt>
-                <dd class="order-success__value" data-order="name"></dd>
+                <dd class="order-success__value" data-order-success="name"></dd>
               </div>
               <div class="order-success__row">
                 <dt class="order-success__label">Телефон</dt>
-                <dd class="order-success__value" data-order="phone"></dd>
+                <dd class="order-success__value" data-order-success="phone"></dd>
               </div>
               <div class="order-success__row">
                 <dt class="order-success__label">Адрес</dt>
-                <dd class="order-success__value" data-order="address"></dd>
+                <dd class="order-success__value" data-order-success="address"></dd>
               </div>
               <div class="order-success__row">
                 <dt class="order-success__label">Оплата</dt>
-                <dd class="order-success__value" data-order="payment"></dd>
+                <dd class="order-success__value" data-order-success="payment"></dd>
               </div>
             </dl>
 

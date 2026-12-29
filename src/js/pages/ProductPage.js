@@ -41,7 +41,7 @@ export class ProductPage {
   }
 
   async #initRecommendationsCard() {
-    const container = document.querySelector("[data-products='recommendation']");
+    const container = document.querySelector('[data-recommendations="list"]');
     const tplCard = document.querySelector('[data-template="product-card"]');
 
     const recommendation = new Recommendation(container, tplCard, this.#detail);

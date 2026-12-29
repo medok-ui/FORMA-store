@@ -293,6 +293,10 @@
     font-weight: 600;
   }
 
+  &__price--free {
+    color: $color-sale;
+  }
+
   &__row {
     @include flex-between();
     @include body-m;

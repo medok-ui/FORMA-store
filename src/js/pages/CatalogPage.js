@@ -40,7 +40,7 @@ export class CatalogPage {
   }
 
   #initFilter() {
-    const containerFilters = document.querySelector('[data-filter="filter-sidebar"]');
+    const containerFilters = document.querySelector('[data-filters="sidebar"]');
     const filter = new Filters(containerFilters, this.#categories, () => this.#updateProducts());
     filter.init();
   }
