@@ -129,7 +129,7 @@ export class Cart {
     });
 
     this.#promoAction();
-    this.#initSteps();
+    // this.#initSteps();
 
     console.log(this.#subtotal);
     console.log(this.#isFreeShipping);
@@ -374,45 +374,6 @@ export class Cart {
       promoInput.readOnly = true;
       this.#activePromoCode = { promo: currentPromoCode, discount: codesObj[currentPromoCode] };
       this.#renderOrderSummary();
-    });
-  }
-
-  #initSteps() {
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('.checkout-form__btn--back')) {
-        this.#goToStep(1);
-      }
-
-      if (e.target.closest('.order-summary__btn')) {
-        e.preventDefault();
-        this.#goToStep(2);
-      }
-
-      if (e.target.closest('.checkout-form__btn--next')) {
-        e.preventDefault();
-        this.#goToStep(3);
-        if (this.#activePromoCode) {
-          const usedPromos = JSON.parse(window.localStorage.getItem('usedPromos')) ?? [];
-
-          usedPromos.push(this.#activePromoCode.promo);
-          window.localStorage.setItem('usedPromos', JSON.stringify(usedPromos));
-        }
-
-        window.localStorage.setItem('isFirstOrder', 'false');
-
-        clearCartProducts();
-        updateHeaderCounts();
-      }
-    });
-  }
-
-  #goToStep(step) {
-    document.querySelectorAll('[data-step]').forEach((el) => {
-      el.classList.toggle('active', Number(el.dataset.step) === step);
-    });
-
-    document.querySelectorAll('[data-step-panel]').forEach((panel) => {
-      panel.hidden = Number(panel.dataset.stepPanel) !== step;
     });
   }
 }

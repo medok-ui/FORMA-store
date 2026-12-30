@@ -93,26 +93,20 @@
 
       <section class="section cart" data-cart="cart-main">
         <div class="container cart__container">
-          <header class="cart__header">
-            <h1 class="cart__title">Корзина</h1>
+          <header class="section__header cart__header">
+            <div class="cart__header-info">
+              <h1 class="section__title cart__header-title">Корзина</h1>
+              <div class="cart__header-count">В корзине: <strong data-cart="count"></strong></div>
+            </div>
 
-            <ol class="cart-steps" data-cart-steps="list">
-              <li class="cart-steps__item active" data-step="1" aria-current="step">
-                <span class="cart-steps__num">1</span>
-                <span class="cart-steps__label">Корзина</span>
-              </li>
-              <li class="cart-steps__item" data-step="2">
-                <span class="cart-steps__num">2</span>
-                <span class="cart-steps__label">Доставка и оплата</span>
-              </li>
-              <li class="cart-steps__item" data-step="3">
-                <span class="cart-steps__num">3</span>
-                <span class="cart-steps__label">Заказ оформлен</span>
-              </li>
-            </ol>
+            <div class="cart__header-actions">
+              <button class="cart__header-btn btn btn--outline" data-cart="clear">
+                Очистить корзину
+              </button>
+            </div>
           </header>
 
-          <div class="cart__grid" data-cart="main" data-step-panel="1">
+          <div class="cart__grid" data-cart="main">
             <div class="cart__main">
               <table class="cart__table">
                 <thead>
@@ -122,55 +116,7 @@
                     <th>Сумма</th>
                   </tr>
                 </thead>
-                <tbody data-cart="list">
-                  <tr class="cart-item" data-id="1">
-                    <td>
-                      <div class="cart-item__product">
-                        <a class="cart-item__img-link" href="product.html">
-                          <img
-                            class="cart-item__img"
-                            src="../assets/images/product-placeholder.svg"
-                            alt="Наушники Studio ANC"
-                            width="80"
-                            height="96"
-                            loading="lazy"
-                          />
-                        </a>
-                        <div class="cart-item__info">
-                          <a class="cart-item__title" href="product.html">Наушники Studio ANC</a>
-                          <strong class="cart-item__meta">Цвет: Чёрный уголь · $199.00 / шт</strong>
-                          <button type="button" class="cart-item__remove" data-cart-item="remove">
-                            ✕ Удалить
-                          </button>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <div class="cart-item__qty">
-                        <button
-                          type="button"
-                          class="cart-item__qty-btn"
-                          data-cart-item="decrease"
-                          aria-label="Уменьшить"
-                        >
-                          −
-                        </button>
-                        <strong class="cart-item__qty-value" data-cart-item="qty">1</strong>
-                        <button
-                          type="button"
-                          class="cart-item__qty-btn"
-                          data-cart-item="increase"
-                          aria-label="Увеличить"
-                        >
-                          +
-                        </button>
-                      </div>
-                    </td>
-                    <td>
-                      <strong class="cart-item__total" data-cart-item="total">$199.00</strong>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody data-cart="list"></tbody>
               </table>
 
               <div class="cart__promo" data-promo="root">
@@ -210,103 +156,11 @@
                     >$278.80</strong
                   >
                 </div>
-                <button type="button" class="order-summary__btn btn btn--primary">
+                <a href="./payment.html" class="order-summary__btn btn btn--primary">
                   Перейти к оформлению
-                </button>
+                </a>
               </div>
             </div>
-          </div>
-
-          <form class="checkout-form" data-checkout-form="form" data-step-panel="2" hidden>
-            <h2 class="checkout-form__title">Доставка и оплата</h2>
-
-            <div class="checkout-form__row">
-              <input
-                class="checkout-form__input"
-                type="text"
-                name="firstName"
-                placeholder="Имя"
-                required
-              />
-              <input
-                class="checkout-form__input"
-                type="tel"
-                name="phone"
-                placeholder="Телефон"
-                required
-              />
-            </div>
-
-            <input
-              class="checkout-form__input"
-              type="text"
-              name="address"
-              placeholder="Город, улица, дом и квартира"
-              required
-            />
-
-            <div class="checkout-form__payments">
-              <label class="checkout-form__option">
-                <span class="checkout-form__option-main">
-                  <input
-                    class="checkout-form__radio"
-                    type="radio"
-                    name="payment"
-                    value="card"
-                    checked
-                  />
-                  <span class="checkout-form__option-label">Картой онлайн</span>
-                </span>
-                <span class="checkout-form__option-meta">Без комиссии</span>
-              </label>
-
-              <label class="checkout-form__option">
-                <span class="checkout-form__option-main">
-                  <input class="checkout-form__radio" type="radio" name="payment" value="cash" />
-                  <span class="checkout-form__option-label">При получении</span>
-                </span>
-                <span class="checkout-form__option-meta">Картой / наличными</span>
-              </label>
-            </div>
-
-            <div class="checkout-form__actions">
-              <button class="checkout-form__btn checkout-form__btn--back" type="button">
-                ← Назад
-              </button>
-              <button type="button" class="checkout-form__btn checkout-form__btn--next">
-                Подтвердить заказ
-              </button>
-            </div>
-          </form>
-
-          <div class="order-success" data-step-panel="3" hidden>
-            <h2 class="order-success__title">
-              Ваш заказ <span data-order-success="number">#FM-2048</span> оформлен!
-            </h2>
-            <p class="order-success__text">
-              Спасибо за покупку в FORMA! Мы уже собираем заказ и скоро свяжемся с вами по
-              указанному телефону.
-            </p>
-            <dl class="order-success__details">
-              <div class="order-success__row">
-                <dt class="order-success__label">Получатель</dt>
-                <dd class="order-success__value" data-order-success="name"></dd>
-              </div>
-              <div class="order-success__row">
-                <dt class="order-success__label">Телефон</dt>
-                <dd class="order-success__value" data-order-success="phone"></dd>
-              </div>
-              <div class="order-success__row">
-                <dt class="order-success__label">Адрес</dt>
-                <dd class="order-success__value" data-order-success="address"></dd>
-              </div>
-              <div class="order-success__row">
-                <dt class="order-success__label">Оплата</dt>
-                <dd class="order-success__value" data-order-success="payment"></dd>
-              </div>
-            </dl>
-
-            <a href="catalog.html" class="order-success__btn btn btn--primary">В каталог</a>
           </div>
         </div>
       </section>

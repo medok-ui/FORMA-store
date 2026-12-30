@@ -55,6 +55,7 @@ class Main {
         product: () => import('./pages/ProductPage.js').then((m) => new m.ProductPage().init()),
         wishlist: () => import('./pages/WishlistPage.js').then((m) => new m.WishlistPage().init()),
         cart: () => import('./pages/CartPage.js').then((m) => new m.CartPage().init()),
+        payment: () => import('./pages/PaymentPage.js').then((m) => new m.PaymentPage().init()),
       };
       this.#header.updateNav();
 

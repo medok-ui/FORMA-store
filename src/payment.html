@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Timothy Akinin" />
+    <meta
+      name="description"
+      content="FORMA — интернет-магазин минималистичной техники, акустики и предметов для дома."
+    />
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+    <link rel="stylesheet" href="./scss/main.scss" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>FORMA — Оформление заказа</title>
+    <script type="module" src="./js/Main.js"></script>
+  </head>
+  <body data-page="payment" data-barba="wrapper">
+    <div class="promo-bar" data-top="promo-bar">
+      <span class="promo-bar__text"
+        >Скидка <span data-top="promo-discount"></span>% на первый заказ и бесплатная доставка от
+        <span data-top="promo-min-order"></span>
+      </span>
+      <a href="catalog.html" class="promo-bar__link">Перейти в каталог</a>
+    </div>
+
+    <header class="header" data-header="header">
+      <div class="container header__container">
+        <a class="header__logo logo logo--dark" href="index.html">
+          <span class="logo__text">FORMA</span>
+          <span class="dot dot--dark"></span>
+        </a>
+        <nav class="header__nav" data-header="nav"></nav>
+        <div class="header__actions">
+          <search class="header__search" data-search="search">
+            <img
+              class="header__search-icon"
+              src="../assets/icons/search.svg"
+              alt=""
+              width="15"
+              height="15"
+            />
+            <input
+              class="header__search-input"
+              type="search"
+              data-search="input"
+              aria-label="Поиск товаров"
+              placeholder="Поиск товаров..."
+            />
+
+            <button
+              type="button"
+              class="header__search-clear"
+              data-search="clear"
+              aria-label="Очистить"
+            >
+              ✕
+            </button>
+
+            <div class="search-modal" data-search="modal">
+              <div class="search-modal__head" data-search="status"></div>
+              <ul class="search-modal__list" data-search="list"></ul>
+              <div class="search-modal__empty" data-search="empty" hidden>Ничего не найдено</div>
+            </div>
+          </search>
+
+          <a href="wishlist.html" class="header__action header__action--wishlist">
+            <img src="../assets/icons/wishlist.svg" alt="Избранное" width="20" height="20" />
+            <span class="header__count" data-header="wishlist-count">0</span>
+          </a>
+
+          <a href="cart.html" class="header__action header__action--cart">
+            <img src="../assets/icons/cart.svg" alt="Корзина" width="20" height="20" />
+            <span class="header__count" data-header="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" data-barba="container" data-barba-namespace="payment" hidden>
+      <nav class="nav" data-nav="nav">
+        <div class="container nav__container">
+          <a class="nav__link" href="index.html">Главная</a>
+          /
+          <a class="nav__link" href="cart.html">Корзина</a>
+          /
+          <span class="nav__current" data-nav="current">Оформление заказа</span>
+        </div>
+      </nav>
+
+      <section class="section payment" data-payment="main">
+        <div class="container payment__container">
+          <ol class="cart-steps" data-cart-steps="list">
+            <li class="cart-steps__item active" data-step="1">
+              <span class="cart-steps__num">1</span>
+              <span class="cart-steps__label">Доставка и оплата</span>
+            </li>
+            <li class="cart-steps__item" data-step="2">
+              <span class="cart-steps__num">2</span>
+              <span class="cart-steps__label">Оплата картой</span>
+            </li>
+            <li class="cart-steps__item" data-step="3">
+              <span class="cart-steps__num">3</span>
+              <span class="cart-steps__label">Заказ оформлен</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- <form class="checkout-form" data-checkout-form="form" data-step-panel="2" hidden>
+            <h2 class="checkout-form__title">Доставка и оплата</h2>
+
+            <div class="checkout-form__row">
+              <input
+                class="checkout-form__input"
+                type="text"
+                name="firstName"
+                placeholder="Имя"
+                required
+              />
+              <input
+                class="checkout-form__input"
+                type="tel"
+                name="phone"
+                placeholder="Телефон"
+                required
+              />
+            </div>
+
+            <input
+              class="checkout-form__input"
+              type="text"
+              name="address"
+              placeholder="Город, улица, дом и квартира"
+              required
+            />
+
+            <div class="checkout-form__payments">
+              <label class="checkout-form__option">
+                <span class="checkout-form__option-main">
+                  <input
+                    class="checkout-form__radio"
+                    type="radio"
+                    name="payment"
+                    value="card"
+                    checked
+                  />
+                  <span class="checkout-form__option-label">Картой онлайн</span>
+                </span>
+                <span class="checkout-form__option-meta">Без комиссии</span>
+              </label>
+
+              <label class="checkout-form__option">
+                <span class="checkout-form__option-main">
+                  <input class="checkout-form__radio" type="radio" name="payment" value="cash" />
+                  <span class="checkout-form__option-label">При получении</span>
+                </span>
+                <span class="checkout-form__option-meta">Картой / наличными</span>
+              </label>
+            </div>
+
+            <div class="checkout-form__actions">
+              <button class="checkout-form__btn checkout-form__btn--back" type="button">
+                ← Назад
+              </button>
+              <button type="button" class="checkout-form__btn checkout-form__btn--next">
+                Подтвердить заказ
+              </button>
+            </div>
+          </form>
+
+          <div class="payment-grid" data-payment="main" data-step-panel="3"></div>
+
+          <div class="order-success" data-step-panel="4" hidden>
+            <h2 class="order-success__title">
+              Ваш заказ <span data-order-success="number">#FM-2048</span> оформлен!
+            </h2>
+            <p class="order-success__text">
+              Спасибо за покупку в FORMA! Мы уже собираем заказ и скоро свяжемся с вами по
+              указанному телефону.
+            </p>
+            <dl class="order-success__details">
+              <div class="order-success__row">
+                <dt class="order-success__label">Получатель</dt>
+                <dd class="order-success__value" data-order-success="name"></dd>
+              </div>
+              <div class="order-success__row">
+                <dt class="order-success__label">Телефон</dt>
+                <dd class="order-success__value" data-order-success="phone"></dd>
+              </div>
+              <div class="order-success__row">
+                <dt class="order-success__label">Адрес</dt>
+                <dd class="order-success__value" data-order-success="address"></dd>
+              </div>
+              <div class="order-success__row">
+                <dt class="order-success__label">Оплата</dt>
+                <dd class="order-success__value" data-order-success="payment"></dd>
+              </div>
+            </dl>
+
+            <a href="catalog.html" class="order-success__btn btn btn--primary">В каталог</a>
+          </div> -->
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="footer__brand-logo logo" href="index.html">
+              <span class="footer__brand-logo logo">FORMA</span>
+              <span class="dot dot--light"></span>
+            </a>
+            <span class="footer__desc">Магазин предметного дизайна и техники</span>
+          </div>
+          <nav class="footer__nav" data-footer="nav"></nav>
+        </div>
+        <div class="footer__bottom">
+          <small class="footer__bottom-text"
+            >© 2026 FORMA Store. Made by Timothy Akinin (Medok).</small
+          >
+          <small class="footer__bottom-text">Vanilla JS · SCSS · RxJS · DummyJSON API</small>
+        </div>
+      </div>
+    </footer>
+
+    <template data-template="search-item">
+      <li>
+        <a class="search-item" href="#!">
+          <img
+            class="search-item__thumb"
+            src="../assets/images/product-placeholder.svg"
+            alt=""
+            width="48"
+            height="56"
+            loading="lazy"
+          />
+          <div class="search-item__info">
+            <span class="search-item__title"></span>
+            <span class="search-item__meta"></span>
+          </div>
+          <span class="search-item__price"></span>
+        </a>
+      </li>
+    </template>
+
+    <button type="button" class="scroll-top" data-scroll="scroll-top" aria-label="Наверх"></button>
+  </body>
+</html>
