@@ -15,7 +15,14 @@
 @use 'pages/wishlist';
 
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   @include body-m;
   color: $text-primary;
   background-color: $bg-page;
+}
+
+.main {
+  flex: 1;
 }
