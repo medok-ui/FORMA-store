@@ -105,6 +105,7 @@ export class Cart {
         qty.textContent = String(currentQuantity);
 
         cart.quantity = currentQuantity;
+        oldTotalEl.textContent = `${STORAGE_CONFIG.currency}${(oldPrice * cart.quantity).toFixed(2)}`;
         totalEl.textContent = `${STORAGE_CONFIG.currency}${(cart.price * cart.quantity).toFixed(2)}`;
         savingEl.textContent = `Экономия: ${STORAGE_CONFIG.currency}${Math.abs((oldPrice - cart.price) * cart.quantity).toFixed(2)}`;
         localStorage.setItem('cartList', JSON.stringify(saveCarts));
@@ -117,6 +118,7 @@ export class Cart {
         qty.textContent = String(currentQuantity);
 
         cart.quantity = currentQuantity;
+        oldTotalEl.textContent = `${STORAGE_CONFIG.currency}${(oldPrice * cart.quantity).toFixed(2)}`;
         totalEl.textContent = `${STORAGE_CONFIG.currency}${(cart.price * cart.quantity).toFixed(2)}`;
         savingEl.textContent = `Экономия: ${STORAGE_CONFIG.currency}${Math.abs((oldPrice - cart.price) * cart.quantity).toFixed(2)}`;
 
@@ -165,8 +167,9 @@ export class Cart {
 
       if (discount > 0) {
         const calcOldPrice = cartProduct.price / (1 - cartProduct.discountPercentage / 100);
+
         discountBadgeEl.textContent = `-${discount}%`;
-        oldTotalEl.textContent = `${STORAGE_CONFIG.currency}${calcOldPrice.toFixed(2)}`;
+        oldTotalEl.textContent = `${STORAGE_CONFIG.currency}${(calcOldPrice * cartProduct.quantity).toFixed(2)}`;
         savingEl.textContent = `Экономия: ${STORAGE_CONFIG.currency}${Math.abs((calcOldPrice - cartProduct.price) * cartProduct.quantity).toFixed(2)}`;
       } else {
         discountWrapEl.remove();
