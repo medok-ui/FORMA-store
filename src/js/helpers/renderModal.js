@@ -1,4 +1,6 @@
 function createBaseModal(message, title) {
+  document.querySelector('.modal')?.remove();
+
   const overlay = document.createElement('div');
   overlay.className = 'modal';
 
@@ -25,20 +27,30 @@ function createBaseModal(message, title) {
   overlay.append(box);
   document.body.append(overlay);
 
-  return { actions, closeBtn };
+  return { actions, closeBtn, overlay };
 }
 
 export function alertModal(message, title = 'Уведомление', btnText = 'Понятно') {
-  const { actions, closeBtn } = createBaseModal(message, title);
-  const modal = document.querySelector('.modal');
-  closeBtn.addEventListener('click', () => modal.remove());
+  const { actions, closeBtn, overlay } = createBaseModal(message, title);
+  closeBtn.focus();
+  closeBtn.addEventListener('click', () => overlay.remove());
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target.closest('.modal__box')) return;
+    overlay.remove();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    overlay.remove();
+  });
 
   const okBtn = document.createElement('button');
   okBtn.type = 'button';
   okBtn.className = 'btn btn--primary';
   okBtn.textContent = btnText;
 
-  okBtn.addEventListener('click', () => modal.remove());
+  okBtn.addEventListener('click', () => overlay.remove());
 
   actions.append(okBtn);
 }
@@ -50,7 +62,8 @@ export function confirmModal(
   cancelText = 'Отмена',
 ) {
   return new Promise((res) => {
-    const { actions, closeBtn } = createBaseModal(message, title);
+    const { actions, closeBtn, overlay } = createBaseModal(message, title);
+    closeBtn.focus();
 
     const cancelBtn = document.createElement('button');
     cancelBtn.type = 'button';
@@ -67,6 +80,15 @@ export function confirmModal(
     actions.append(cancelBtn, confirmBtn);
 
     closeBtn.addEventListener('click', () => res(false));
+    overlay.addEventListener('click', (e) => {
+      if (e.target.closest('.modal__box')) return;
+      return res(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      overlay.remove();
+    });
   }).then((e) => {
     const modal = document.querySelector('.modal');
     modal.remove();
