@@ -4,18 +4,38 @@
 @use '../layout';
 
 .cart {
-  &__title {
-    @include heading-xl;
+  &__header {
+    @include flex-between(16px);
+
+    padding-bottom: 1.5rem;
     margin-bottom: 2rem;
-    text-align: center;
+    border-bottom: 1px solid $border-light;
   }
 
-  &-steps {
-    @include flex-center(40px);
-    @include body-m-semibold;
-    list-style: none;
+  &__header-info {
+    @include flex-col();
+  }
 
-    margin-bottom: 2.5rem;
+  &__header-count {
+    @include body-m;
+
+    strong {
+      color: $text-primary;
+    }
+  }
+
+  &__header-actions {
+    @include flex-col(8px);
+  }
+
+  &__header-btn {
+    padding: 0.5rem 1rem;
+  }
+
+  &__header-title {
+    @include heading-xl;
+    margin-bottom: 7rem;
+    text-align: center;
   }
 
   &__table-top {
@@ -38,40 +58,6 @@
     }
   }
 
-  &-steps__item {
-    @include flex-center(12px);
-    color: $text-muted;
-    &.active {
-      color: $text-primary;
-      border-color: $text-primary;
-
-      .cart-steps__num {
-        background-color: $bg-dark;
-        color: $text-inverse;
-      }
-    }
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid transparent;
-  }
-
-  &-steps__num {
-    display: flex;
-
-    overflow: hidden;
-    align-items: center;
-    justify-content: center;
-    background-color: $bg-card;
-    color: inherit;
-
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-  }
-
-  &-steps__label {
-    color: inherit;
-  }
-
   &__table {
     width: 100%;
   }
@@ -80,7 +66,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 120px 130px;
     gap: 1.5rem;
-    padding: 1.25rem 0;
     align-items: center;
     padding: 1.25rem 0;
     border-bottom: 1px solid $border-light;
@@ -328,166 +313,5 @@
 
   &__value--discount {
     color: $color-sale;
-  }
-}
-
-.checkout-form {
-  max-width: 33.75rem;
-  margin: 0 auto;
-  padding: 1.5rem;
-  border: 1px solid $border-light;
-  border-radius: 8px;
-  @include flex-col(16px);
-
-  &__title {
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-
-  &__row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-
-  &__input {
-    width: 100%;
-    padding: 0.6875rem 1rem;
-    border: 1px solid $border-medium;
-    border-radius: 6px;
-    background: $bg-page;
-    font-size: 0.875rem;
-    transition: border-color 160ms;
-  }
-
-  &__payments {
-    @include flex-col(8px);
-  }
-
-  &__option {
-    @include flex-between();
-    padding: 0.75rem 1rem;
-    border: 1px solid $border-medium;
-    border-radius: 4px;
-    accent-color: $bg-dark;
-
-    &.active {
-      background: $bg-card;
-      border-color: $text-primary;
-    }
-  }
-
-  &__option-main {
-    @include flex-center(5px);
-  }
-
-  &__option-meta {
-    font-size: 12px;
-    color: $text-secondary;
-  }
-
-  &__actions {
-    @include flex-between(12px);
-    margin-top: 0.25rem;
-  }
-
-  &__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    font-size: 0.875rem;
-    font-weight: 600;
-
-    transition:
-      background-color 160ms,
-      color 160ms,
-      border-color 160ms,
-      transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-
-    &--back {
-      background: $bg-card;
-      color: $text-primary;
-      padding: 0.5rem 1rem;
-      font-size: 0.75rem;
-
-      &:hover {
-        background: $border-light;
-      }
-    }
-
-    &--next {
-      background: $bg-dark;
-      color: $text-inverse;
-      &:hover {
-        background: $bg-dark-hover;
-      }
-    }
-  }
-}
-
-.order-success {
-  max-width: 30rem;
-  margin: 0 auto;
-  padding: 2.25rem 1.5rem;
-
-  border: 1px dashed $border-medium;
-  border-radius: 8px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-
-  &__title {
-    font-size: 1.375rem;
-    font-weight: 600;
-  }
-
-  &__text {
-    color: $text-secondary;
-    font-size: 0.875rem;
-  }
-
-  &__details {
-    width: 100%;
-    max-width: 26rem;
-    margin: 0.75rem 0;
-    padding: 1rem 1.25rem;
-    border-radius: 8px;
-    background-color: $bg-subtle;
-    border: 1px solid $border-light;
-    @include flex-col(10px);
-    text-align: left;
-  }
-
-  &__row {
-    @include flex-between(16px);
-    padding-bottom: 10px;
-    border-bottom: 1px solid $border-light;
-
-    &:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-  }
-
-  &__label {
-    @include body-s;
-    color: $text-secondary;
-  }
-
-  &__value {
-    @include body-m-medium;
-    color: $text-primary;
-    text-align: right;
-  }
-
-  &__btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.75rem;
-    max-width: fit-content;
   }
 }
