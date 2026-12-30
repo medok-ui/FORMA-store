@@ -4,9 +4,11 @@ import { Header } from './components/Header.js';
 import { Footer } from './components/Footer.js';
 import { Search } from './components/Search.js';
 import { syncCardsState } from './helpers/syncCardsState.js';
+import { loaderSection } from './helpers/loaderSection.js';
 
 class Main {
   #header;
+  #root = document.querySelector('.main') ?? null;
 
   async init() {
     window.addEventListener('pageshow', (e) => {
@@ -44,27 +46,31 @@ class Main {
     search.init();
   }
 
+  async initPage(page) {
+    try {
+      const pages = {
+        // так подсказал ИИ. идею я понял и логику as well
+        home: () => import('./pages/HomePage.js').then((m) => new m.HomePage().init()),
+        catalog: () => import('./pages/CatalogPage.js').then((m) => new m.CatalogPage().init()),
+        product: () => import('./pages/ProductPage.js').then((m) => new m.ProductPage().init()),
+        wishlist: () => import('./pages/WishlistPage.js').then((m) => new m.WishlistPage().init()),
+        cart: () => import('./pages/CartPage.js').then((m) => new m.CartPage().init()),
+      };
+      this.#header.updateNav();
+
+      await pages[page]?.();
+    } catch (err) {
+      throw new Error('Не удалось загрузить страницу :(');
+    } finally {
+      this.#root.hidden = false;
+    }
+  }
+
   #initFooter() {
     const navContainer = document.querySelector('[data-footer="nav"]');
     const footer = new Footer(navContainer, NAV_ITEMS);
 
     footer.init();
-  }
-
-  async initPage(page) {
-    // так подсказал ИИ. идею я понял и логику as well
-    const pages = {
-      home: () => import('./pages/HomePage.js').then((m) => new m.HomePage().init()),
-      catalog: () =>
-        import('./pages/CatalogPage.js').then((m) => new m.CatalogPage().init()),
-      product: () =>
-        import('./pages/ProductPage.js').then((m) => new m.ProductPage().init()),
-      wishlist: () =>
-        import('./pages/WishlistPage.js').then((m) => new m.WishlistPage().init()),
-      cart: () => import('./pages/CartPage.js').then((m) => new m.CartPage().init()),
-    };
-    this.#header.updateNav();
-    await pages[page]?.();
   }
 }
 

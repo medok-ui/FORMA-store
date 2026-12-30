@@ -4,15 +4,12 @@ import { ProductsApi } from '../api/ProductsApi.js';
 import { loaderSection } from '../helpers/loaderSection';
 
 export class ProductPage {
-  // #f00 Мелькает не полная страница!!!
+  #root = document.querySelector('.main');
   #productId = new URLSearchParams(window.location.search).get('id');
   #detail;
 
-  #root = document.querySelector('.main');
-
   async init() {
     const savedChildren = [...this.#root.children];
-
     loaderSection(this.#root, 'Загружаем товар...', true);
 
     try {

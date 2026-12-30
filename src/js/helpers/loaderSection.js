@@ -15,4 +15,5 @@ export function loaderSection(area, message = 'Загрузка...', isLoading =
   loader.appendChild(text);
 
   area.replaceChildren(loader);
+  area.hidden = false;
 }

@@ -6,9 +6,11 @@ import { clearWishProducts, getWishProducts } from '../helpers/wishlistStorage';
 import { WishList } from '../sections/WishList';
 
 export class WishlistPage {
+
   #wishProducts = getWishProducts() ?? [];
 
   init() {
+
     if (this.#wishProducts.length === 0) {
       this.#renderEmpty();
       return;
