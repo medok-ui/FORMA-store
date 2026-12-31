@@ -32,12 +32,6 @@
     padding: 0.5rem 1rem;
   }
 
-  &__header-title {
-    @include heading-xl;
-    margin-bottom: 7rem;
-    text-align: center;
-  }
-
   &__table-top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 120px 130px;

@@ -129,8 +129,6 @@ export class Cart {
     });
 
     this.#promoAction();
-    // this.#initSteps();
-
     console.log(this.#subtotal);
     console.log(this.#isFreeShipping);
   }
