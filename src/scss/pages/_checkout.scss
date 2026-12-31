@@ -54,9 +54,10 @@
   }
 
   &__grid {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2.25rem;
   }
 }
 
@@ -66,6 +67,7 @@
   border-radius: 8px;
 
   padding: 1.5rem;
+
   border: 1px solid $border-medium;
   border-radius: 6px;
   @include flex-col(16px);
@@ -120,6 +122,7 @@
   max-width: 33.75rem;
   margin: 0 auto;
   padding: 1.5rem;
+
   border: 1px solid $border-light;
   border-radius: 8px;
   @include flex-col(16px);

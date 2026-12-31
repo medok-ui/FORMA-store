@@ -119,10 +119,13 @@
                 <label for="firstName" class="checkout-form__label"
                   >Имя
                   <input
+                    pattern="[А-Яа-яЁёA-Za-z \-]{2,50}"
+                    title="Введите имя (только буквы, от 2 символов)"
                     class="checkout-form__input"
                     type="text"
                     name="firstName"
                     id="firstName"
+                    data-checkout-form="first-name"
                     placeholder="Имя"
                     required
                   />
@@ -130,10 +133,13 @@
                 <label for="phone" class="checkout-form__label">
                   Телефон
                   <input
+                    pattern="\+?[0-9 \(\)\-]{10,20}"
+                    title="Введите корректный номер телефона, например +7 (999) 123-45-67"
                     class="checkout-form__input"
                     type="tel"
                     name="phone"
                     id="phone"
+                    data-checkout-form="phone"
                     placeholder="Телефон"
                     required
                   />
@@ -143,10 +149,13 @@
               <label for="address" class="checkout-form__label">
                 Адрес
                 <input
+                  pattern="[А-Яа-яЁёA-Za-z0-9 .,\/№\-]{5,150}"
+                  title="Укажите город, улицу и дом (минимум 5 символов)"
                   class="checkout-form__input"
                   type="text"
                   name="address"
                   id="address"
+                  data-checkout-form="address"
                   placeholder="Город, улица, дом и квартира"
                   required
                 />
@@ -162,6 +171,7 @@
                         type="radio"
                         name="payment"
                         id="payment"
+                        data-checkout-form="payment"
                         value="card"
                         checked
                       />
@@ -173,7 +183,13 @@
 
                 <label class="checkout-form__option">
                   <span class="checkout-form__option-main">
-                    <input class="checkout-form__radio" type="radio" name="payment" value="cash" />
+                    <input
+                      class="checkout-form__radio"
+                      type="radio"
+                      name="payment"
+                      data-checkout-form="payment"
+                      value="cash"
+                    />
                     <span class="checkout-form__option-label">При получении</span>
                   </span>
                   <span class="checkout-form__option-meta">Картой / наличными</span>
@@ -181,10 +197,10 @@
               </div>
 
               <div class="checkout-form__actions">
-                <button class="checkout-form__btn checkout-form__btn--back" type="button">
+                <a href="./cart.html" class="checkout-form__btn checkout-form__btn--back">
                   ← Назад
-                </button>
-                <button type="button" class="checkout-form__btn checkout-form__btn--next">
+                </a>
+                <button type="submit" class="checkout-form__btn checkout-form__btn--next">
                   Подтвердить заказ
                 </button>
               </div>
