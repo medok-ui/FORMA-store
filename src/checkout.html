@@ -20,7 +20,7 @@
     <title>FORMA — Оформление заказа</title>
     <script type="module" src="./js/Main.js"></script>
   </head>
-  <body data-page="payment" data-barba="wrapper">
+  <body data-page="checkout" data-barba="wrapper">
     <div class="promo-bar" data-top="promo-bar">
       <span class="promo-bar__text"
         >Скидка <span data-top="promo-discount"></span>% на первый заказ и бесплатная доставка от
@@ -82,7 +82,7 @@
       </div>
     </header>
 
-    <main class="main" data-barba="container" data-barba-namespace="payment" hidden>
+    <main class="main" data-barba="container" data-barba-namespace="checkout" hidden>
       <nav class="nav" data-nav="nav">
         <div class="container nav__container">
           <a class="nav__link" href="index.html">Главная</a>
@@ -93,8 +93,9 @@
         </div>
       </nav>
 
-      <section class="section payment" data-payment="main">
-        <div class="container payment__container">
+      <section class="section checkout" data-checkout="main">
+        <div class="container checkout__container">
+          <h1 class="checkout__title">Оформление заказа</h1>
           <ol class="cart-steps" data-cart-steps="list">
             <li class="cart-steps__item active" data-step="1">
               <span class="cart-steps__num">1</span>
@@ -109,71 +110,101 @@
               <span class="cart-steps__label">Заказ оформлен</span>
             </li>
           </ol>
-        </div>
 
-        <!-- <form class="checkout-form" data-checkout-form="form" data-step-panel="2" hidden>
-            <h2 class="checkout-form__title">Доставка и оплата</h2>
+          <div class="checkout__grid" data-step-panel="2">
+            <form class="checkout-form" data-checkout-form="form">
+              <h2 class="checkout-form__title">Доставка и оплата</h2>
 
-            <div class="checkout-form__row">
-              <input
-                class="checkout-form__input"
-                type="text"
-                name="firstName"
-                placeholder="Имя"
-                required
-              />
-              <input
-                class="checkout-form__input"
-                type="tel"
-                name="phone"
-                placeholder="Телефон"
-                required
-              />
-            </div>
-
-            <input
-              class="checkout-form__input"
-              type="text"
-              name="address"
-              placeholder="Город, улица, дом и квартира"
-              required
-            />
-
-            <div class="checkout-form__payments">
-              <label class="checkout-form__option">
-                <span class="checkout-form__option-main">
+              <div class="checkout-form__row">
+                <label for="firstName" class="checkout-form__label"
+                  >Имя
                   <input
-                    class="checkout-form__radio"
-                    type="radio"
-                    name="payment"
-                    value="card"
-                    checked
+                    class="checkout-form__input"
+                    type="text"
+                    name="firstName"
+                    id="firstName"
+                    placeholder="Имя"
+                    required
                   />
-                  <span class="checkout-form__option-label">Картой онлайн</span>
-                </span>
-                <span class="checkout-form__option-meta">Без комиссии</span>
+                </label>
+                <label for="phone" class="checkout-form__label">
+                  Телефон
+                  <input
+                    class="checkout-form__input"
+                    type="tel"
+                    name="phone"
+                    id="phone"
+                    placeholder="Телефон"
+                    required
+                  />
+                </label>
+              </div>
+
+              <label for="address" class="checkout-form__label">
+                Адрес
+                <input
+                  class="checkout-form__input"
+                  type="text"
+                  name="address"
+                  id="address"
+                  placeholder="Город, улица, дом и квартира"
+                  required
+                />
               </label>
 
-              <label class="checkout-form__option">
-                <span class="checkout-form__option-main">
-                  <input class="checkout-form__radio" type="radio" name="payment" value="cash" />
-                  <span class="checkout-form__option-label">При получении</span>
-                </span>
-                <span class="checkout-form__option-meta">Картой / наличными</span>
-              </label>
-            </div>
+              <div class="checkout-form__payments">
+                <label class="checkout-form__label" for="payment">
+                  Способ оплаты
+                  <div class="checkout-form__option">
+                    <span class="checkout-form__option-main">
+                      <input
+                        class="checkout-form__radio"
+                        type="radio"
+                        name="payment"
+                        id="payment"
+                        value="card"
+                        checked
+                      />
+                      <span class="checkout-form__option-label">Картой онлайн</span>
+                    </span>
+                    <span class="checkout-form__option-meta">Без комиссии</span>
+                  </div>
+                </label>
 
-            <div class="checkout-form__actions">
-              <button class="checkout-form__btn checkout-form__btn--back" type="button">
-                ← Назад
-              </button>
-              <button type="button" class="checkout-form__btn checkout-form__btn--next">
-                Подтвердить заказ
-              </button>
-            </div>
-          </form>
+                <label class="checkout-form__option">
+                  <span class="checkout-form__option-main">
+                    <input class="checkout-form__radio" type="radio" name="payment" value="cash" />
+                    <span class="checkout-form__option-label">При получении</span>
+                  </span>
+                  <span class="checkout-form__option-meta">Картой / наличными</span>
+                </label>
+              </div>
 
-          <div class="payment-grid" data-payment="main" data-step-panel="3"></div>
+              <div class="checkout-form__actions">
+                <button class="checkout-form__btn checkout-form__btn--back" type="button">
+                  ← Назад
+                </button>
+                <button type="button" class="checkout-form__btn checkout-form__btn--next">
+                  Подтвердить заказ
+                </button>
+              </div>
+            </form>
+
+            <div class="order-summary">
+              <span class="order-summary__title">Ваш заказ</span>
+
+              <ul class="order-summary__list" data-order-summary="list"></ul>
+
+              <div class="order-summary__row order-summary__row--total">
+                <span class="order-summary__label order-summary__label--total">К оплате</span>
+                <strong
+                  class="order-summary__value order-summary__value--total"
+                  data-order-summary="total"
+                ></strong>
+              </div>
+            </div>
+          </div>
+          <div class="checkout__grid" data-checkout="main" data-step-panel="3"></div>
 
           <div class="order-success" data-step-panel="4" hidden>
             <h2 class="order-success__title">
@@ -203,7 +234,8 @@
             </dl>
 
             <a href="catalog.html" class="order-success__btn btn btn--primary">В каталог</a>
-          </div> -->
+          </div>
+        </div>
       </section>
     </main>
 

@@ -55,13 +55,13 @@ class Main {
         product: () => import('./pages/ProductPage.js').then((m) => new m.ProductPage().init()),
         wishlist: () => import('./pages/WishlistPage.js').then((m) => new m.WishlistPage().init()),
         cart: () => import('./pages/CartPage.js').then((m) => new m.CartPage().init()),
-        payment: () => import('./pages/PaymentPage.js').then((m) => new m.PaymentPage().init()),
+        checkout: () => import('./pages/CheckoutPage.js').then((m) => new m.CheckoutPage().init()),
       };
-      this.#header.updateNav();
+      // this.#header.updateNav();
 
       await pages[page]?.();
     } catch (err) {
-      throw new Error('Не удалось загрузить страницу :(');
+      console.error('Не удалось загрузить страницу:', err);
     } finally {
       this.#root.hidden = false;
     }
