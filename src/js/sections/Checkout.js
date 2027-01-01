@@ -12,7 +12,9 @@ export class Checkout {
   }
 
   init() {
-    console.log(this.#currentOrder);
+    const paymentActiveOption = document.querySelector('[data-checkout-form="payment"]:checked');
+
+    this.#updateSteps(paymentActiveOption?.value || 'card');
 
     this.#renderOrderInfo();
     this.#initCheckoutForm();
@@ -21,9 +23,10 @@ export class Checkout {
   #initCheckoutForm() {
     const form = document.querySelector('[data-checkout-form="form"]');
     if (!form) return;
-    const pasteBtn = form.querySelector('[data-checkout-form="paste"]');
 
+    const pasteBtn = form.querySelector('[data-checkout-form="paste"]');
     const isHaveCustomerInfo = window.localStorage.getItem('customerInfo');
+
     if (isHaveCustomerInfo) {
       this.#customerInfo = JSON.parse(isHaveCustomerInfo);
       pasteBtn.hidden = false;
@@ -32,18 +35,19 @@ export class Checkout {
     const inputFirstName = form.querySelector('[data-checkout-form="first-name"]');
     const inputPhone = form.querySelector('[data-checkout-form="phone"]');
     const inputAddress = form.querySelector('[data-checkout-form="address"]');
-    const paymentOption = form.querySelectorAll('[data-checkout-form="payment"]'); // эх не люблю я querySelectorAll, но пока так
 
     pasteBtn.addEventListener('click', () => {
       inputFirstName.value = this.#customerInfo?.firstName || '';
       inputPhone.value = this.#customerInfo?.phone || '';
       inputAddress.value = this.#customerInfo?.address || '';
 
-      paymentOption.forEach((option) => {
-        if (option.value === this.#customerInfo?.paymentMethod) {
-          option.checked = true;
-        }
-      });
+      this.#updateSteps(this.#customerInfo?.paymentMethod || 'card');
+    });
+
+    form.addEventListener('change', (e) => {
+      if (!e.target.closest('[data-checkout-form="payment"]')) return;
+
+      this.#updateSteps(e.target.value);
     });
 
     form.addEventListener('submit', (e) => {
@@ -76,4 +80,28 @@ export class Checkout {
     totalEl.textContent = `${STORAGE_CONFIG.currency}${this.#currentOrder.total.toFixed(2)}`;
     containerRow.replaceChildren(...rows);
   }
+
+  #updateSteps(paymentMethod = 'card') {
+    const paymentOption = document.querySelector(
+      `[data-checkout-form="payment"][value='${paymentMethod}']`,
+    );
+
+    const isCard = paymentMethod === 'card';
+
+    const stepCard = document.querySelector('[data-step="2"]');
+    stepCard.hidden = !isCard;
+
+    paymentOption.checked = true;
+
+    const steps = [...document.querySelectorAll('[data-step]')];
+
+    steps
+      .filter((step) => !step.hidden)
+      .forEach((step, index) => {
+        const stepNumber = step.querySelector('.cart-steps__num');
+        stepNumber.textContent = index + 1;
+      });
+  }
+
+  #goToStep(stepNumber) {}
 }

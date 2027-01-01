@@ -62,6 +62,7 @@
 }
 
 .order-summary {
+  flex: 1;
   background: $bg-subtle;
   border-color: $border-light;
   border-radius: 8px;
@@ -119,6 +120,8 @@
 }
 
 .checkout-form {
+  flex: 1;
+
   max-width: 33.75rem;
   margin: 0 auto;
   padding: 1.5rem;
