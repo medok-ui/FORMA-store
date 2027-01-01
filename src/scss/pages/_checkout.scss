@@ -127,9 +127,28 @@
   border-radius: 8px;
   @include flex-col(16px);
 
+  &__header {
+    @include flex-between(8px);
+    flex-wrap: nowrap;
+  }
+
+  &__paste-btn {
+    width: fit-content;
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: $bg-dark;
+    color: $text-inverse;
+
+    &:hover {
+      background: $bg-dark-hover;
+    }
+  }
+
   &__title {
     font-size: 1.25rem;
     font-weight: 600;
+    flex-shrink: 0;
   }
 
   &__row {

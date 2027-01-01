@@ -113,7 +113,17 @@
 
           <div class="checkout__grid" data-step-panel="2">
             <form class="checkout-form" data-checkout-form="form">
-              <h2 class="checkout-form__title">Доставка и оплата</h2>
+              <header class="checkout-form__header">
+                <h2 class="checkout-form__title">Доставка и оплата</h2>
+                <button
+                  type="button"
+                  class="checkout-form__paste-btn btn btn--primary"
+                  data-checkout-form="paste"
+                  hidden
+                >
+                  Взять из прошлого заказа
+                </button>
+              </header>
 
               <div class="checkout-form__row">
                 <label for="firstName" class="checkout-form__label"
